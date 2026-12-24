@@ -1,6 +1,40 @@
-"""Une plantilla.html y datos.json en ../tablero_vivo.html (un solo archivo que abre sin conexión)."""
+"""Une plantilla.html, datos.json y la evidencia del caso en ../tablero_vivo.html (un solo archivo que abre sin conexión).
+
+Uso, desde la raíz: PYTHONPATH=tools/reliability python docs/agentes/tablero/armar.py
+"""
 import json
 from pathlib import Path
-d = Path(__file__).parent
-j = json.dumps(json.loads((d / "datos.json").read_text(encoding="utf-8")), ensure_ascii=False).replace("</", "<\\/")
-(d.parent / "tablero_vivo.html").write_text((d / "plantilla.html").read_text(encoding="utf-8").replace("/*DATOS*/", j), encoding="utf-8")
+
+from reliability_kit import rag
+
+d = Path(__file__).resolve().parent
+raiz = d.parents[2]
+CASO = raiz / "historial/dossiers/bomba_prensaestopa_rodamientos"
+
+
+def fragmentos_web():
+    """Evidencia del caso, un fragmento por fuente: [id, texto, nivel, título, año, enlace]."""
+    out = []
+    for e in json.loads((CASO / "evidencia.json").read_text(encoding="utf-8")):
+        r = e.get("referencia") or {}
+        texto = f"{r.get('titulo') or ''}. {e.get('afirma') or ''} {(e.get('extracto') or '')[:420]}"
+        url = r.get("url") or ""
+        out.append([e["id"], texto, e["nivel_evidencia"], r.get("titulo") or "", str(r.get("anio") or "s. f."),
+                    url if url.startswith("https://") else ""])
+    return out
+
+
+def datos_web():
+    dat = json.loads((d / "datos.json").read_text(encoding="utf-8"))
+    dat.pop("consultas", None)
+    dat["frag"] = fragmentos_web()
+    dat["stop"] = sorted(rag.STOP)
+    dat["grupos"] = {k: [x for x in v if " " not in x] for k, v in rag._grupos().items()}
+    return dat
+
+
+if __name__ == "__main__":
+    j = json.dumps(datos_web(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = (d / "plantilla.html").read_text(encoding="utf-8").replace("/*DATOS*/", j)
+    (d.parent / "tablero_vivo.html").write_text(html, encoding="utf-8")
+    print(len(html) // 1024, "KB")

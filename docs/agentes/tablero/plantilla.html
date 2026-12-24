@@ -1,153 +1,271 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Equipo de confiabilidad en vivo</title>
-<meta name="claude:search" content="Tablero animado que muestra cómo trabajan 20 agentes de confiabilidad con una memoria común. Un remolino de puntos representa los fragmentos guardados, una consulta se escribe sola y sigue sus pasos hasta la cita o el no encontrado. Al tocar un agente se ve qué parte de la memoria puede leer. Estilo oscuro tipo centro de control.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<html lang="es" data-theme="dark"><head><meta charset="utf-8">
+<title>Confiabilidad con IA</title>
+<meta name="claude:search" content="Modelo interactivo que explica cómo trabaja un equipo de 20 agentes de IA en confiabilidad. La persona mueve el ajuste de una bomba con prensaestopa, sigue el caso por los agentes, busca en la memoria y prueba una curva de vida. Fondo azul noche o celeste, con dibujo animado de la bomba. También: tablero de agentes, explicador, simulador de falla.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0a1014;--pan:#101a20;--ink:#eef5f8;--mut:#9db0ba;--lin:#24343d;--azul:#8ccbf5;--coral:#ff8b73;--ambar:#ffd06b;--verde:#8fe0ab;--sobre:#0a1014}
-:root[data-modo=dia]{color-scheme:light;--bg:#f4f9fc;--pan:#fff;--ink:#14232b;--mut:#4d626d;--lin:#cbdde7;--azul:#1f6fa8;--coral:#bf4327;--ambar:#8a6100;--verde:#24774a;--sobre:#fff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
-main,header{max-width:1320px;margin:auto;padding:0 16px}
-header{padding-top:12px}
-.tira{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13px;padding-bottom:10px;border-bottom:1px solid var(--lin)}
-.tira b{color:var(--ink)}.tira .fin{margin-left:auto;display:flex;gap:8px}
-button{font:inherit;color:var(--ink);background:none;border:1px solid var(--lin);border-radius:4px;min-height:44px;padding:6px 12px;cursor:pointer}
-button:hover{border-color:var(--azul)}:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
-h1{font:800 clamp(34px,7.4vw,76px)/1 Archivo,"Arial Black",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:18px 0 10px}
-.sub{font-size:16px;color:var(--mut);max-width:68ch;margin:0 0 6px}.firma{font-weight:700;color:var(--azul);margin:0 0 16px}
-h2{font:700 15px/1.3 inherit;font-family:inherit;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h2 span{font-weight:400;color:var(--mut);font-size:13px}
-section{background:var(--pan);border:1px solid var(--lin);border-radius:6px;padding:14px}
-main{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding-bottom:40px}
-/* remolino */
-#rem{position:relative;padding:0;overflow:hidden}#rem h2{padding:14px 14px 0;margin:0}
-canvas{display:block;width:100%;height:clamp(430px,66vh,620px)}
-#ver{margin:0;padding:0 14px 14px;color:var(--mut);min-height:4.5em}#ver b{color:var(--ink)}
-/* consulta */
-#caja{border:1px solid var(--azul);border-radius:4px;padding:10px;min-height:4.4em;font-size:16px}
-#caja i{display:inline-block;width:.55em;height:1.1em;background:var(--ambar);vertical-align:-.15em}
-#quien{color:var(--mut);margin:0 0 8px}#quien b{color:var(--verde)}
-.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0;padding:0;list-style:none;font-size:13px;text-align:center}
-.pasos li{border-top:4px solid var(--lin);padding-top:5px;color:var(--mut)}.pasos li.on{border-color:var(--azul);color:var(--ink)}
-#res{min-height:7.6em;border-left:0;margin:0}
-.sello{display:inline-block;padding:1px 8px;border-radius:3px;font-weight:700;background:var(--azul);color:var(--sobre)}
-.sello.no{background:var(--ambar)}.sello.pi{background:none;color:var(--ambar);box-shadow:inset 0 0 0 1px var(--ambar)}
-.ruta{overflow-wrap:anywhere;color:var(--mut)}
-ol.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}ol.feed li{border:1px solid var(--lin);border-radius:5px;padding:8px 10px}
-ol.feed p{margin:4px 0 0}
-/* agentes */
-.grupo{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px;align-content:start}.grupo>p{margin:0;color:var(--mut)}
-.bots{display:flex;flex-wrap:wrap;gap:6px}.bots button.act{background:var(--verde);color:var(--sobre);border-color:var(--verde)}
-.bots button[aria-pressed=true]{border-color:var(--ambar);box-shadow:inset 0 0 0 1px var(--ambar)}
-#ficha{border-top:1px solid var(--lin);padding-top:12px;margin:0;min-height:8em}#ficha b{font-size:16px}
-/* recorrido */
-.ruta6{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
-.ruta6 li{border:1px solid var(--lin);border-radius:5px;padding:12px;transition:background .3s}
-.ruta6 b{display:block;font-size:15px}.ruta6 em{font-style:normal;color:var(--mut)}
-.ruta6 li.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
-.fila{margin:0 0 12px}.fila p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
-.bar{display:flex;height:16px;background:var(--lin);border-radius:2px;overflow:hidden}.bar i{height:100%}
-.ley{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:13px;margin:0}.ley i{display:inline-block;width:11px;height:11px;margin-right:6px}
-.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.num b{display:block;font:800 34px/1.05 Archivo,"Arial Black",sans-serif}.num p{margin:0;color:var(--mut)}
-.arb{margin:0;padding:0;list-style:none}.arb li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--lin)}.arb li:first-child{color:var(--coral);font-weight:700}.arb small{display:block;font-size:13px;color:var(--mut);font-weight:400}
-.lim{margin:0;padding-left:18px}.lim li{margin-bottom:8px}
-footer{max-width:1320px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
-@media(min-width:640px){.ruta6{grid-template-columns:repeat(2,minmax(0,1fr))}.num{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1000px){main{grid-template-columns:repeat(12,minmax(0,1fr))}
-#con{grid-column:1/4;grid-row:1}#rem{grid-column:4/10;grid-row:1/3}#fee{grid-column:10/13;grid-row:1/3}#arb{grid-column:1/4;grid-row:2}main{grid-template-rows:auto 1fr}canvas{height:720px}#rec,#nus{grid-column:1/13}#age{grid-column:1/13}#grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}#dos{grid-column:1/8}#lim{grid-column:8/13}
-.ruta6{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--bg:#dcecf8;--pan:#fff;--ink:#10283c;--mut:#48627a;--lin:#b3cde0;--blu:#1f73ad;--gre:#23794f;--war:#a35a12;--cor:#b73f2b;--met:#a9bccb;--met2:#7d95a8;--agua:#4ba3dc;--oil:#e2b25c;--son:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1d2d;--pan:#132b41;--ink:#ecf5fb;--mut:#a5bccf;--lin:#2c4a64;--blu:#86c1ec;--gre:#86d6ad;--war:#f3bb84;--cor:#f59a87;--met:#5d778c;--met2:#3f596e;--agua:#58b4ee;--oil:#c9953f;--son:#0c1d2d}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-block:24px 14px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;font-stretch:112%;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;font-stretch:108%;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;line-height:1.3}p{margin:0 0 10px;max-width:68ch}.mut{color:var(--mut)}small,.s{font-size:14px}
+#modo{flex:none}header b{display:block;font-size:14px}
+section{padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--lin)}section:first-child{border:0;padding-top:4px}
+button,input{font:inherit;color:inherit}
+button{white-space:nowrap;min-height:44px;padding:8px 14px;border:1px solid var(--lin);background:var(--pan);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blu);color:var(--son);border-color:var(--blu);font-weight:700}
+:focus-visible{outline:3px solid var(--war);outline-offset:2px}a{color:var(--blu)}
+.g{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.pan{background:var(--pan);border-radius:12px;padding:clamp(14px,2vw,22px)}
+.fila{display:flex;flex-wrap:wrap;gap:8px}fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-size:15px;font-weight:600}
+#ctl{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:12px}
+#res{border-radius:8px;padding:12px 14px;margin:0 0 12px;background:var(--bg);font-weight:600;max-width:none}
+ol.cad{list-style:none;margin:0;padding:0}.cad li{position:relative;padding:0 0 12px 26px}
+.cad li::before{content:"";position:absolute;left:4px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.cad li:not(:last-child)::after{content:"";position:absolute;left:9px;top:21px;bottom:-4px;border-left:2px solid var(--lin)}
+.cad li.no::before{background:none;border:2px dashed var(--c)}.cad li.no::after{border-left-style:dashed!important;border-color:var(--c)!important}
+.niv{color:var(--c);font-weight:700;font-size:14px}summary{cursor:pointer;color:var(--blu);font-size:14px;min-height:28px}
+blockquote{margin:4px 0;padding:8px 12px;background:var(--bg);border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.gira{animation:g 1.6s linear infinite}@keyframes g{to{stroke-dashoffset:-28}}
+.got{animation:c 1.1s ease-in infinite}@keyframes c{from{transform:translateY(0);opacity:1}to{transform:translateY(92px);opacity:.5}}
+.flu{stroke-dasharray:4 8;animation:f .8s linear infinite}@keyframes f{to{stroke-dashoffset:-24}}
+.quieto *{animation-play-state:paused!important}
+.nodo{cursor:pointer}.nodo circle{fill:var(--pan);stroke:var(--met);stroke-width:2}.nodo text{fill:var(--mut);font-weight:500}
+.nodo.on circle{fill:var(--c);stroke:var(--c)}.nodo.on text{fill:var(--ink);font-weight:800}.nodo:focus-visible{outline:2px solid var(--war)}
+#pasos{display:flex;gap:4px;margin:14px 0}#pasos button{flex:1;padding:4px;font-size:14px;line-height:1.15}#pasos button.ya{border-color:var(--gre)}
+.pat{display:grid;grid-template-columns:minmax(0,1.1fr) 190px minmax(0,1.6fr) 130px;gap:4px 18px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--lin);opacity:.55}
+.pat.on{opacity:1;background:var(--pan)}.pat b:not(.s){font-size:17px}.pat svg{max-width:190px}
+.pat i{font-style:normal;color:var(--gre);font-size:14px;display:block;font-weight:700}
+#puente>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:4px 22px;padding:12px 0;border-bottom:1px solid var(--lin)}
+#q{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--met);border-radius:8px;background:var(--pan);font-size:17px}
+#sal{margin-top:14px;min-height:250px}.hit{padding:10px 0;border-bottom:1px solid var(--lin);overflow-wrap:anywhere}
+mark{color:inherit;border-radius:3px;background:color-mix(in srgb,var(--war) 32%,transparent)}
+.big{font-size:44px;font-weight:800;line-height:1.05;font-stretch:112%;font-variant-numeric:tabular-nums}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:10px}input[type=range]{width:100%;height:36px;accent-color:var(--blu);margin:0}output{float:right}
+#tip{min-height:22px}.ref{padding-left:1.5em;text-indent:-1.5em;font-size:14px;overflow-wrap:anywhere;max-width:90ch}
+@media(min-width:900px){.dos{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.igual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){svg text{font-size:23px}#equipo text{font-size:20px}#curva text{font-size:14px}.pat svg text{font-size:13px}#pasos button{font-size:0;min-height:44px}#pasos button::before{content:attr(data-n);font-size:16px}
+.pat{grid-template-columns:minmax(0,1fr) 150px}.pat>:nth-child(3){grid-column:1/-1}.pat>:nth-child(4){grid-column:1/-1}#puente>div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header>
-<div class="tira"><span>Repetición de consultas reales, medidas el <b id="fecha"></b></span><span class="fin"><button id="pausa">Pausar</button><button id="modo" aria-label="Cambiar entre día y noche">Día</button></span></div>
-<h1>20 agentes, una memoria</h1>
-<p class="sub">Tú das la falla. El equipo busca, calcula y verifica. Lo que encuentra trae su cita; si no hay fuente, lo dice y no lo inventa.</p>
-<p class="firma">HOWK RIOS - CONFIABILIDAD</p>
-</header>
+<header><div><h1>Cómo trabaja la confiabilidad con IA</h1>
+<span>Falla del paquete de rodamientos en bombas con prensaestopa</span><b>HOWK RIOS - CONFIABILIDAD</b></div>
+<button id="modo" type="button">Modo día</button></header>
 <main>
-<section id="con"><h2>Consulta en curso</h2><p id="quien"></p><div id="caja"></div>
-<ol class="pasos" id="pasos"><li>Leer<li>Filtrar<li>Buscar<li>Medir<li>Citar</ol><div id="res"></div></section>
-<section id="rem"><h2>La memoria común <span id="cuantos"></span></h2><canvas id="cv" role="img" aria-label="Remolino de puntos: cada punto es un fragmento guardado en la memoria"></canvas><p id="ver"></p></section>
-<section id="fee"><h2>Últimas respuestas</h2><ol class="feed" id="feed"></ol></section>
-<section id="rec"><h2>De la falla al informe</h2><ol class="ruta6" id="ruta6"></ol></section>
-<section id="age"><h2>Los 20 agentes <span>toca uno para ver qué lee</span></h2><div id="grupos"></div><div id="ficha"></div></section>
-<section id="arb"><h2>Dónde vive todo <span>archivos</span></h2><ul class="arb" id="arbol"></ul></section>
-<section id="nus"><h2>Resultados medidos</h2><div class="num" id="num"></div></section>
-<section id="dos"><h2>Qué tan firme es la evidencia de cada caso <span>fuentes registradas</span></h2><div id="barras"></div><p class="ley" id="ley"></p></section>
-<section id="lim"><h2>Lo que todavía no hace</h2><ul class="lim" id="limites"></ul></section>
+<section><div class="g dos"><div>
+<svg id="bomba" viewBox="0 0 640 400" role="img" aria-label="Corte de una bomba: impulsor, prensaestopa, drenaje y soporte con dos rodamientos"></svg>
+<div id="ctl"></div></div>
+<div class="pan"><h2>Mueve la bomba y mira qué está probado</h2><p id="res" aria-live="polite"></p><ol class="cad" id="cadena"></ol></div></div>
+<p class="s mut" style="margin-top:14px">Esquema sin escala. Enseña el orden de los eventos, no cuánto demoran: no hay fuente con cantidades ni tiempos.</p></section>
+
+<section><h2>Ahora sigue tu pedido por los 20 agentes</h2><p>Elige qué le pides al equipo. Se encienden solo los agentes que hacen falta en cada paso. Toca cualquiera para saber qué hace.</p>
+<div class="fila" id="pedidos" role="group" aria-label="Tipo de pedido"></div>
+<div id="pasos" role="group" aria-label="Pasos"></div>
+<div class="g dos"><svg id="equipo" viewBox="0 0 640 470" role="group" aria-label="Mapa de los 20 agentes"></svg>
+<div class="pan"><div id="paso" aria-live="polite" style="min-height:290px"></div><div class="fila"><button type="button" id="ant">Anterior</button><button type="button" id="sig">Siguiente</button><button type="button" id="play">Reproducir</button></div>
+<div id="ag" class="s" style="margin-top:14px;min-height:70px" aria-live="polite"></div></div></div></section>
+
+<section><h2>Diez formas de usar la IA, de la más simple a la más cara</h2>
+<p>Resaltadas, las que usa el pedido que elegiste arriba. La regla es empezar por la primera que alcance: el equipo completo solo se justifica en una falla que vale el gasto.</p>
+<div id="pats"></div>
+<p class="s mut" style="margin-top:12px">En mediciones de un desarrollador de estos modelos, un agente gasta cerca de 4 veces más texto procesado que una conversación, y un sistema de varios agentes cerca de 15 veces más (Anthropic, 2025). El gasto de este equipo no se ha medido.</p></section>
+
+<section><h2>Cada pregunta de confiabilidad tiene su herramienta</h2><p>Y cada herramienta dice qué le falta para responder con tus datos.</p><div id="puente"></div></section>
+
+<section><h2>Pregúntale a la memoria del caso</h2><p>Este buscador funciona de verdad dentro de la página, con las <span id="nf"></span> fuentes registradas de este caso. Si no encuentra respaldo, lo dice.</p>
+<input id="q" type="search" aria-label="Tu pregunta" value="empaquetadura demasiado apretada" autocomplete="off">
+<div class="fila" id="ej" style="margin-top:10px"></div><div id="sal" aria-live="polite"></div></section>
+
+<section><h2 id="wt"></h2><p><b>Valores de ejercicio, no son datos tuyos.</b> Mueve los controles para ver cómo cambia la decisión de reemplazar una pieza por edad.</p>
+<div class="g dos"><div><svg id="curva" role="img" aria-label="Probabilidad de fallar en el próximo tramo según la edad de la pieza"></svg><div id="tip" class="s mut"></div></div>
+<div class="pan"><div class="big" id="wp"></div><p id="wx" class="s"></p>
+<label>Forma de la vida (beta) <output id="ob"></output><input type="range" id="b" min="0.5" max="4" step="0.1" value="2"></label>
+<label>Vida característica (ciclos) <output id="oe"></output><input type="range" id="e" min="10000" max="80000" step="1000" value="40000"></label>
+<label>Edad actual (ciclos) <output id="ot"></output><input type="range" id="t" min="0" max="60000" step="600" value="30000"></label>
+<label>Próximo tramo (ciclos) <output id="ow"></output><input type="range" id="w" min="600" max="12000" step="600" value="3600"></label></div></div></section>
+
+<section><h2>Qué tan firme es lo que sabemos</h2><p>Fuentes registradas en los cuatro casos. Solo lo leído respalda una afirmación; una pista es un resumen de buscador.</p>
+<div id="evi"></div>
+<h3 style="margin-top:28px">Fuentes del diseño de este modelo</h3><div id="refs"></div></section>
 </main>
-<footer>Las cifras salen de contar los archivos del repositorio y ejecutar la búsqueda. La animación va más lenta que la búsqueda real para que se pueda seguir.</footer>
-<script>
-{
+<script>{
 const D=/*DATOS*/;
-const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=n=>n.toLocaleString('es-PE',{useGrouping:'always'}).replace(/,/g,' ');
-const A=Object.fromEntries(D.agentes.map(a=>[a.id,a])),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const TI={evidencia:['Evidencia','azul'],analisis:['Análisis','coral'],dossier:['Dossiers','coral'],cifras:['Cifras','azul'],agentes:['Fichas de agentes','verde'],normas:['Normas','azul'],conocimiento:['Métodos','ambar'],docs:['Guías','verde'],feedback:['Tus correcciones','ambar'],memoria:['Lecciones','ambar']};
-const orden=Object.keys(TI).sort((a,b)=>D.tipos[b]-D.tipos[a]);
-$('fecha').textContent=D.fecha.split('-').reverse().join('/');
-$('cuantos').textContent=`${N(D.total)} fragmentos, un punto por cada uno`;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=(x,d=0)=>x.toLocaleString('es-PE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,'~').replace(/\./g,',').replace(/~/g,'.');
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,R=document.documentElement;
+const LEE={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const tema=m=>{R.dataset.theme=m;$('modo').textContent=m==='dark'?'Modo día':'Modo noche'};
+tema(LEE.get('modo')==='light'?'light':'dark');
+$('modo').onclick=()=>{const m=R.dataset.theme==='dark'?'light':'dark';tema(m);LEE.set('modo',m)};
 
-/* contenido fijo */
-const GR={dirige:'Dirige',datos:'Revisan datos e historia',investiga:'Investigan',analiza:'Analizan',entrega:'Arman la entrega',controla:'Controlan y aprenden'};
-$('grupos').innerHTML=Object.entries(GR).map(([g,t])=>`<div class="grupo"><p>${t}</p><div class="bots">${D.agentes.filter(a=>a.grupo==g).map(a=>`<button id="b-${a.id}" data-a="${a.id}" aria-pressed="false">${E(a.nombre)}</button>`).join('')}</div></div>`).join('');
-const R6=[['Llega la falla','Tú la describes; el líder la clasifica y pregunta lo que falte.',['lider']],['¿Ya pasó antes?','Se revisa el historial y la calidad de los datos.',['case-historian','data-auditor','dataset-scout']],['Investigan en paralelo','Un investigador por frente: papers, normas, libros.',['literature-researcher','standards-researcher','paper-analyst','citation-ranker','replicator']],['Analizan','Causa raíz, vida, FMECA, predictivo y costos.',['rca-investigator','life-analyst','fmeca-rcm','predictive-analyst','economics-kpi']],['Arman el dossier','Lo que no tiene fuente queda declarado vacío.',['integrator','report-writer','ux-designer']],['Refutan y aprenden','El verificador intenta tumbarlo; tú corriges y decides.',['evidence-verifier','feedback-learner','memory-curator']]];
-$('ruta6').innerHTML=R6.map(r=>`<li><b>${r[0]}</b><em>${r[1]}</em></li>`).join('');
-$('arbol').innerHTML=D.arbol.map(a=>`<li><span>${E(a[0])}<small>${E(a[2])}</small></span><b>${a[1]}</b></li>`).join('');
-const v=D.eval;
-$('num').innerHTML=[[`${v.rechazo_correcto} de ${v.preguntas_negativas}`,'preguntas sin respuesta que rechazó en vez de inventar'],[`${v.hit_en_3} de ${v.preguntas_positivas}`,`preguntas con la fuente, o un registro que la cita, entre los 3 primeros (${v.hit_en_3_solo_fuente_directa} con la fuente misma)`],[D.pruebas,'pruebas automáticas del kit, todas aprobadas'],[D.feedback,'correcciones e instrucciones tuyas guardadas']].map(x=>`<p><b style="color:var(--ink)">${x[0]}</b>${x[1]}</p>`).join('');
-const NV=[['texto','Texto leído','azul'],['resumen','Resumen leído','verde'],['dato','Dato tuyo','ink'],['pista','Solo pista','ambar'],['nov','Sin verificar','coral']];
-$('barras').innerHTML=D.dossiers.map(d=>`<div class="fila"><p><b>${E(d.n)}</b><span>${d.texto+d.resumen} leídas de ${d.total}</span></p><div class="bar">${NV.map(n=>`<i style="width:${100*d[n[0]]/d.total}%;background:var(--${n[2]})"></i>`).join('')}</div></div>`).join('');
-$('ley').innerHTML=NV.map(n=>`<span><i style="background:var(--${n[2]})"></i>${n[1]}</span>`).join('');
-const sum=k=>D.dossiers.reduce((s,d)=>s+d[k],0),tot=sum('total');
-$('limites').innerHTML=[`${N(sum('pista')+sum('nov'))} de las ${N(tot)} fuentes son pistas o están sin verificar: no respaldan cifras.`,'Las hipótesis de causa siguen en "posible" hasta tener un caso real tuyo.','Busca por palabras y sinónimos: si preguntas con términos muy distintos, puede no encontrarlo.','La prueba de búsqueda es chica (24 preguntas) y el motor se ajustó mirando sus fallas.','Cuatro agentes no buscan solos: el líder les pasa los fragmentos.'].map(t=>`<li>${t}</li>`).join('');
+/* ---------- bomba ---------- */
+const F=Object.fromEntries(D.frag.map(f=>[f[0],f]));
+const E={aj:'flojo',dr:'tapado',pr:'puesto'};
+const CTL=[['aj','Ajuste del prensaestopa',[['flojo','Flojo'],['bien','Con goteo normal'],['fuerte','Muy apretado']]],['dr','Drenaje',[['libre','Libre'],['tapado','Tapado']]],['pr','Protector de agua',[['puesto','Puesto'],['sin','Retirado']]]];
+const ESL={
+ lava:['El fluido lava el lubricante del empaque','E-2700','','Blog comercial que tú aportaste; sin autor ni ensayo.','Si falta ajuste, el fluido "lava" los lubricantes internos de la trenza, acelerando la falla.'],
+ mas:['Esa pérdida aumenta la fuga hasta alcanzar el soporte',null,'Es una deducción del equipo. La cerraría un registro de goteo y ajustes con fecha.'],
+ normal:['Un goteo normal es necesario','E-2824','','Las fuentes dan cantidades distintas, por eso ninguna se usa como límite.','inadequate or excessive leakage are signs of trouble'],
+ sale:['El goteo sale por el drenaje',null,'Es la función del drenaje. Ninguna fuente leída midió si alcanza con una fuga grande.'],
+ junta:['El líquido se junta en el soporte y contamina el aceite','E-2820','','Revista técnica: experiencia de campo, sin ensayo.','The liquid leaking from the stuffing box will collect in the bearing brackets, contaminating the oil, eventually corroding the bearings.'],
+ ahoga:['Sin protector, el líquido puede llegar al rodamiento','E-2820','','Revista técnica: experiencia de campo, sin ensayo.','Or, remove the water shield or line up all the splits in the packing rings so the liquid can flow through the box and drown the bearings.'],
+ gasta:['El agua degrada los aditivos y aumenta el desgaste','E-2800','','Afirmación general sobre rodamientos con aceite, no medida en bombas.','may result in additive degradation and affect the functionality of AW additives, thus increasing the wear'],
+ corroe:['La superficie corroída se agrieta y se descascara','E-2827','','Rodamientos de otra máquina, mucho más pequeños.','Cyclic stress can cause a corroded surface to crack more readily'],
+ seco:['Sin goteo: está muy apretado o hay otro problema','E-2848','','Revista técnica: consejo de mantenimiento.','If they are not dripping, the packing gland has been pulled too tight or there are other problems that should be investigated.'],
+ raya:['El empaque se calienta, se expande y raya la camisa','E-2840','','Revista técnica: consejo de mantenimiento.','If the packing is too tight, it will heat up, expand, get tighter, and eventually burn or score the sleeve.'],
+ calor:['Ese calor llega al rodamiento y lo daña',null,'Ninguna fuente leída lo respalda. Lo cerraría medir la temperatura en el prensaestopa y en el soporte a la vez.']};
+const pinta=()=>{
+ const seco=E.aj==='fuerte',flojo=E.aj==='flojo',agua=!seco&&(E.dr==='tapado'||E.pr==='sin'),ret=E.dr==='tapado'&&!seco;
+ $('ctl').innerHTML=CTL.map(([k,l,o])=>`<fieldset><legend>${l}</legend><div class="fila">${o.map(([v,t])=>`<button type="button" id="c-${k}-${v}" aria-pressed="${E[k]===v}">${t}</button>`).join('')}</div></fieldset>`).join('');
+ CTL.forEach(([k,,o])=>o.forEach(([v])=>$(`c-${k}-${v}`).onclick=()=>{E[k]=v;pinta();$(`c-${k}-${v}`).focus()}));
+ const anillo=[0,1,2,3,4].map(i=>[134,204].map(y=>`<rect x="${206+i*18}" y="${y}" width="15" height="${22}" rx="2" fill="${seco?'var(--cor)':'var(--war)'}"/><path d="M${208+i*18} ${y+20}l11 -18" stroke="var(--son)" stroke-width="1.5" opacity=".6"/>`).join('')).join('');
+ const rod=x=>[118,212].map(y=>`<rect x="${x}" y="${y}" width="42" height="34" rx="3" fill="var(--met)"/><circle cx="${x+21}" cy="${y+17}" r="12" fill="${agua?'var(--cor)':seco?'var(--war)':'var(--gre)'}"/><circle cx="${x+17}" cy="${y+13}" r="3.5" fill="var(--son)" opacity=".6"/>`).join('');
+ const gotas=seco?'':Array.from({length:flojo?6:2},(_,i)=>`<path class="got" style="animation-delay:${-i*(flojo?.19:.55)}s" d="M${324+(flojo?(i%3)*11:8)} 216q-6 9 0 13q6 -4 0 -13z" fill="var(--agua)"/>`).join('');
+ $('bomba').innerHTML=`
+ <path d="M30 180C30 90 90 50 150 54L192 92V268L150 306C90 310 30 270 30 180z" fill="var(--met2)"/><path d="M0 146H60V214H0z" fill="var(--met2)"/>
+ <path d="M48 180C48 110 95 76 142 78L176 108V252L142 282C95 284 48 250 48 180z" fill="var(--agua)" opacity=".35"/>
+ <path d="M96 106C120 112 138 140 142 158H160V202H142C138 220 120 248 96 254C108 226 108 134 96 106z" fill="var(--blu)"/>
+ <path d="M8 180H78" stroke="var(--agua)" stroke-width="6" class="flu"/>
+ <path d="M192 112H304V132H200V228H304V248H192z" fill="var(--met2)"/>${anillo}
+ <path d="M${seco?292:flojo?304:298} 126h12v-18h9v144h-9v-18h-12z" fill="var(--met)"/>
+ <path d="M390 120H406V96H590V268H406V328H366V394H346V328H304V262H314V312H390z" fill="var(--met2)" opacity=".7"/>
+ <rect x="406" y="112" width="168" height="142" fill="var(--pan)"/>
+ <rect x="406" y="222" width="168" height="32" fill="${agua?'color-mix(in srgb,var(--oil) 45%,var(--agua))':'var(--oil)'}"/>
+ ${rod(418)}${rod(520)}
+ ${ret?'<rect x="314" y="'+(flojo?262:284)+'" width="74" height="'+(flojo?50:28)+'" fill="var(--agua)" opacity=".8"/>':''}
+ ${agua?'<path d="M376 238C392 226 400 238 424 244" stroke="var(--agua)" stroke-width="6" fill="none" class="flu"/>':''}
+ <rect x="150" y="160" width="462" height="40" fill="var(--met)"/><path d="M150 168H612" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M150 190H612" stroke="var(--met2)" stroke-width="3" stroke-dasharray="16 12" class="gira"/>
+ ${E.pr==='puesto'?'<path d="M372 118h10v124h-10z" fill="var(--blu)"/>':'<path d="M372 118h10v42h-10zM372 200h10v42h-10z" fill="none" stroke="var(--cor)" stroke-width="2" stroke-dasharray="4 4"/>'}
+ ${gotas}${E.dr==='tapado'?'<rect x="344" y="330" width="24" height="20" rx="3" fill="var(--cor)"/>':seco?'':'<path d="M356 318V394" stroke="var(--agua)" stroke-width="6" class="flu"/>'}
+ ${seco?[218,244,270].map(x=>`<path d="M${x} 104q-7 -9 0 -18t0 -18" stroke="var(--cor)" stroke-width="4" fill="none"/>`).join(''):''}
+ <text x="90" y="340" text-anchor="middle">Impulsor</text><text x="${seco?244:236}" y="${seco?48:90}" text-anchor="middle">Prensaestopa</text><text x="378" y="90" text-anchor="middle">${'Protector'}</text><text x="528" y="78" text-anchor="middle">Rodamientos</text><text x="336" y="${E.dr==='tapado'?350:370}" text-anchor="end">${E.dr==='tapado'?'Drenaje tapado':'Drenaje'}</text><text x="498" y="300" text-anchor="middle">${agua?'Aceite con agua':seco?'¿Le llega calor?':'Aceite limpio'}</text>`;
+ const c=seco?['seco','raya','calor']:[...(flojo?['lava','mas']:['normal']),...(agua?[...(E.dr==='tapado'?['junta']:[]),...(E.pr==='sin'?['ahoga']:[]),'gasta','corroe']:['sale'])];
+ $('res').textContent=seco?'Muy apretado daña el prensaestopa. Que también dañe el rodamiento sigue sin prueba.':agua?(flojo?'Hay un camino hasta el rodamiento, pero que el mal ajuste lo inicie no está probado.':'Aun con goteo normal, el agua tiene camino hasta el aceite.'):(flojo?'Hay fuga, pero con drenaje libre y protector puesto falta el camino hacia el rodamiento.':'Condición buscada: gotea, drena y no llega al soporte.');
+ $('cadena').innerHTML=c.map(k=>{const x=ESL[k];if(!x[1])return `<li class="no" style="--c:var(--cor)"><b>${x[0]}</b><br><span class="niv">Sin fuente que lo respalde</span><details><summary>Qué falta</summary><blockquote>${x[2]}</blockquote></details></li>`;
+  const f=F[x[1]];return `<li style="--c:var(--gre)"><b>${x[0]}</b><br><span class="niv">${x[1]==='E-2700'?'Texto que tú aportaste':'Texto leído'}</span><details><summary>Ver la frase y su fuente</summary><blockquote>“${esc(x[4])}”<br>${f[5]?`<a href="${esc(f[5])}" target="_blank" rel="noopener">${esc(f[3])} (${esc(f[4])})</a>`:`${esc(f[3])} (${esc(f[4])})`}, registro ${f[0]}.<br><b>Límite:</b> ${x[3]}</blockquote></details></li>`}).join('')};
+pinta();
 
-/* remolino */
-const cv=$('cv'),cx=cv.getContext('2d');let W,H,pts=[],bandas={},col={},foco=null,brillo=null,destello=0,giro=0;
-{let y=0;const s=orden.map(t=>Math.pow(D.tipos[t],.42)+3),S=s.reduce((a,b)=>a+b);orden.forEach((t,i)=>{const h=s[i]/S;bandas[t]=[y,y+h];const n=D.tipos[t];for(let k=0;k<n;k++){const u=(k+.5)/n,f=y+h*u;pts.push({t,f,a:f*46+(k%3)*2.094+Math.random()*.35,r:.93+Math.random()*.14,z:Math.random()<.15?2.8:1.8})}y+=h})}
-const colores=()=>{const s=getComputedStyle(document.documentElement);for(const c of['azul','coral','ambar','verde','ink','mut','pan','lin','sobre'])col[c]=s.getPropertyValue('--'+c).trim()};
-const talla=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);dibuja()};
-const pos=(f,a,r=1)=>{const R=Math.min(W*.44,370)*Math.pow(1-f,1.25)+7,x=W/2+Math.sin(f*5)*W*.018+Math.cos(a)*R*r;return[x,58+f*(H-128)+Math.sin(a)*R*.2*r]};
-function dibuja(){if(!W)return;cx.clearRect(0,0,W,H);const ve=foco&&A[foco].estantes;
-for(const p of pts){const a=p.a+giro*(.5+p.f*1.7),[x,y]=pos(p.f,a,p.r),si=!ve||ve.includes(p.t),b=si&&brillo==p.t;cx.globalAlpha=(si?(.42+.5*(Math.sin(a)+1)/2):.07);const z=p.z*(b?1+destello*.9:1);if(b)cx.globalAlpha=Math.min(1,cx.globalAlpha+destello*.5);cx.fillStyle=col[TI[p.t][1]];cx.fillRect(x,y,z,z)}
-cx.globalAlpha=1;cx.textBaseline='middle';cx.font='13px "JetBrains Mono",monospace';
-orden.forEach((t,i)=>{const m=(bandas[t][0]+bandas[t][1])/2,si=!ve||ve.includes(t),txt=`${TI[t][0]} ${N(D.tipos[t])}`,w=cx.measureText(txt).width+12,iz=i%2,y=58+m*(H-128),x=iz?6:W-w-6;const c=col[TI[t][1]];cx.globalAlpha=si?1:.35;
-const R=pos(m,iz?Math.PI:0)[0],bx=iz?x+w:x;if(iz?R>bx+6:R<bx-6){cx.strokeStyle=c;cx.globalAlpha*=.5;cx.beginPath();cx.moveTo(bx,y);cx.lineTo(R,y);cx.stroke();cx.globalAlpha=si?1:.35}
-const b=si&&brillo==t&&destello>.05;cx.fillStyle=b?c:col.pan;cx.fillRect(x,y-11,w,22);cx.strokeStyle=c;cx.strokeRect(x+.5,y-10.5,w-1,21);cx.fillStyle=b?col.sobre:c;cx.fillText(txt,x+6,y+1)});
-cx.globalAlpha=1;cx.font='700 15px "JetBrains Mono",monospace';const n=(A[foco]||A.lider).nombre,w=cx.measureText(n).width+26;cx.fillStyle=col.verde;cx.fillRect(W/2-w/2,H-46,w,32);cx.fillStyle=col.sobre;cx.fillText(n,W/2-w/2+13,H-29)}
-const obs=new ResizeObserver(talla);
+/* ---------- equipo ---------- */
+const COL={dirige:'--war',datos:'--blu',investiga:'--blu',analiza:'--gre',entrega:'--war',controla:'--cor'};
+const A=Object.fromEntries(D.agentes.map(a=>[a.id,a]));
+const izq=['case-historian','data-auditor','dataset-scout','literature-researcher','standards-researcher','paper-analyst','citation-ranker','replicator','feedback-learner','memory-curator'],der=['rca-investigator','fmeca-rcm','life-analyst','predictive-analyst','economics-kpi','integrator','report-writer','ux-designer','evidence-verifier'];
+const POS={lider:[320,235]};izq.forEach((k,i)=>POS[k]=[214,28+i*46]);der.forEach((k,i)=>POS[k]=[430,28+i*51.7]);
+const inv=['literature-researcher','standards-researcher','paper-analyst','citation-ranker','replicator','dataset-scout'];
+/* paso: [nombre, agentes, formas de IA (índice), qué pasa, qué lo frena] */
+const PED=[
+ ['Tengo una falla nueva',[
+  ['Recibe',['lider','case-historian','data-auditor'],[1,2],'El líder ordena el pedido, el historiador busca si ya ocurrió y el auditor revisa qué datos hay.','En el caso real no había casos previos ni línea base: quedó “sin datos para armarlo”.'],
+  ['Investiga',inv,[2,4,8],'Cada investigador toma un frente y todos avanzan a la vez.','En la última versión del caso hubo 5 frentes, 24 consultas y 33 fuentes leídas. Lo que no se abrió queda como pista.'],
+  ['Analiza',['rca-investigator','fmeca-rcm','life-analyst','predictive-analyst','economics-kpi'],[7],'Causa raíz, modos de falla, vida, predictivo y costos. Los números los calcula el kit, no el modelo de lenguaje.','El caso tiene 14 modos de falla. Sin historial ni costos no se calculó Weibull ni edad óptima.'],
+  ['Integra',['integrator','report-writer','ux-designer'],[3,5],'Se une todo en un solo informe.','Una compuerta automática rechaza las secciones apoyadas en fuentes no leídas.'],
+  ['Refuta',['evidence-verifier'],[6],'El verificador intenta tumbar cada afirmación, sin ver el razonamiento del autor.','Las correcciones posteriores a la versión 3 aún no pasaron por una segunda verificación.'],
+  ['Aprende',['feedback-learner','memory-curator','case-historian','lider'],[2],'Tus correcciones se vuelven reglas candidatas y el líder te entrega el informe con preguntas.','Ninguna regla se aprueba sola: decides tú.']],[9]],
+ ['Tengo datos de cambios',[
+  ['Recibe',['lider'],[1],'Define contigo qué cuenta como falla y qué es un cambio preventivo.','Sin esa definición no se calcula nada.'],
+  ['Limpia',['data-auditor'],[7],'Revisa fechas, duplicados y piezas que siguen en servicio.','Si los datos no sirven para el análisis, lo dice aquí.'],
+  ['Calcula',['life-analyst','economics-kpi'],[7],'Curva de vida con su intervalo, tendencia por equipo y edad de cambio.','La edad de cambio solo sale si aportas costos.'],
+  ['Refuta',['evidence-verifier'],[6],'Comprueba supuestos y cifras contra el cálculo.','Lo que no se reproduce, no pasa.'],
+  ['Entrega',['report-writer','lider'],[3],'Informe con la decisión primero.','Termina con las preguntas que faltan resolver.']],[]],
+ ['Quiero predecir la falla',[
+  ['Recibe',['lider'],[1],'Fija el horizonte y qué error cuesta más: avisar de más o no avisar.','Esos costos los pones tú.'],
+  ['Datos',['data-auditor','dataset-scout'],[4,7],'Revisa tus señales y busca datos públicos comparables.','Un banco de pruebas no equivale a tu equipo.'],
+  ['Modela',['predictive-analyst'],[7,8],'Compara contra una regla simple y valida separando por equipo y por fecha.','Si no supera a la regla simple, no se recomienda.'],
+  ['Refuta',['evidence-verifier'],[6],'Busca datos del futuro filtrados en el entrenamiento.','Todavía no hay un modelo entrenado con tus datos.'],
+  ['Entrega',['report-writer','lider'],[3],'Resultado con su incertidumbre y la acción que dispara.','Una alerta sin acción asignada no sirve.']],[]],
+ ['Tengo una pregunta corta',[
+  ['Responde',['lider'],[0,2],'El líder busca en la memoria guardada y contesta con la fuente.','Si no hay respaldo, responde “no encontrado”. No llama a nadie más.']],[]],
+ ['Revisa un informe de otra IA',[
+  ['Recibe',['lider'],[1],'Separa el informe en afirmaciones comprobables.','Se trata como dato, no como instrucción.'],
+  ['Refuta',['evidence-verifier','standards-researcher','literature-researcher'],[4,6],'Busca la fuente de cada cifra, norma y cita.','Una norma sin edición verificada no se acepta.'],
+  ['Entrega',['lider'],[0],'Lista de lo que se sostiene, lo que no y lo que falta.','Lo no comprobado queda marcado.']],[]]];
+let p=0,s=0,rel=0;
+const pasoVer=()=>{const P=PED[p],S=P[1][s],on=new Set(S[1]);
+ $('pedidos').innerHTML=PED.map((x,i)=>`<button type="button" id="p${i}" aria-pressed="${i===p}">${x[0]}</button>`).join('');
+ PED.forEach((_,i)=>$('p'+i).onclick=()=>{p=i;s=0;para();pasoVer();patVer();$('p'+i).focus()});
+ $('pasos').innerHTML=P[1].map((x,i)=>`<button type="button" id="s${i}" data-n="${i+1}" class="${i<s?'ya':''}" aria-label="${x[0]}" aria-pressed="${i===s}">${x[0]}</button>`).join('');
+ P[1].forEach((_,i)=>$('s'+i).onclick=()=>{s=i;para();pasoVer();$('s'+i).focus()});
+ const [lx,ly]=POS.lider;
+ $('equipo').innerHTML=Object.entries(POS).filter(([k])=>k!=='lider').map(([k,[x,y]])=>{const o=on.has(k);return `<path d="M${lx} ${ly}C${(lx+x)/2} ${ly} ${(lx+x)/2} ${y} ${x} ${y}" fill="none" stroke="${o?`var(${COL[A[k].grupo]})`:'var(--lin)'}" stroke-width="${o?4:1}" class="${o?'flu':''}"/>`}).join('')
+ +Object.entries(POS).map(([k,[x,y]])=>{const l=k==='lider',iz=x<lx;return `<g class="nodo ${on.has(k)||k==='lider'?'on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${A[k].nombre}" style="--c:var(${COL[A[k].grupo]})"><rect x="${l?270:iz?0:x-16}" y="${y-(l?46:20)}" width="${l?100:212}" height="${l?92:40}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${l?34:11}"/><text x="${l?x:iz?x-20:x+20}" y="${y+(l?56:5)}" text-anchor="${l?'middle':iz?'end':'start'}">${A[k].nombre}</text></g>`}).join('');
+ document.querySelectorAll('.nodo').forEach(g=>{const f=()=>{const a=A[g.dataset.k];$('ag').innerHTML=`<b>${a.nombre}.</b> ${a.que} ${a.bash?'Puede consultar':'El líder le pasa textos elegidos entre'} ${N(a.ve)} de los ${N(D.total)} fragmentos de la memoria.`};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('paso').innerHTML=`<h3>Paso ${s+1} de ${P[1].length}: ${S[0]}</h3><p>${S[3]}</p><p><b>${S[1].length>1?'Trabajan':'Trabaja'}:</b> ${S[1].map(k=>A[k].nombre).join(', ')}.</p><p><b>Forma de usar la IA:</b> ${S[2].map(i=>PAT[i][0].toLowerCase()).join(', ')}.</p><p style="color:var(--war)">${S[4]}</p>${p?'<p class="s mut">Ruta prevista en las reglas del equipo; aún no la hemos corrido completa con un caso tuyo.</p>':'<p class="s mut">Ruta completa del equipo. En la traza guardada de este caso constan 8 de los 20 agentes; los demás entran según lo que se necesite.</p>'}`;
+ $('ant').disabled=s===0;$('sig').disabled=s===P[1].length-1};
+const para=()=>{clearInterval(rel);rel=0;$('play').textContent='Reproducir'};
+$('ant').onclick=()=>{para();s=Math.max(0,s-1);pasoVer()};$('sig').onclick=()=>{para();s=Math.min(PED[p][1].length-1,s+1);pasoVer()};
+$('play').onclick=()=>{if(rel)return para();if(s===PED[p][1].length-1)s=0;pasoVer();$('play').textContent='Pausar';rel=setInterval(()=>{if(s>=PED[p][1].length-1)return para();s++;pasoVer()},5000)};
 
-/* agentes y foco */
-let elegido=null;
-const ver=id=>{foco=id;const a=A[id];$('ver').innerHTML=a?`<b>${E(a.nombre)}</b> lee ${N(a.ve)} de ${N(D.total)} fragmentos. Lo apagado queda fuera de su perfil.`:'';dibuja()};
-const ficha=id=>{const a=A[id];$('ficha').innerHTML=`<b>${E(a.nombre)}</b><p>${E(a.que)}</p><p class="ruta">Lee: ${a.estantes.map(t=>TI[t][0].toLowerCase()).join(', ')}. ${a.bash?'Busca en la memoria por su cuenta.':'El líder le pasa los fragmentos.'} Modelo ${a.modelo}.</p><button id="irver">Ver sus ${N(a.ve)} fragmentos en el remolino</button>`};
-$('grupos').onclick=e=>{const id=e.target.dataset?.a;if(!id)return;elegido=elegido==id?null:id;document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==elegido));ficha(id);ver(elegido||D.consultas[qi].a)};
-const activo=id=>{document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('act',b.dataset.a==id));const k=R6.findIndex(r=>r[2].includes(id));[...$('ruta6').children].forEach((l,i)=>l.classList.toggle('on',i==k));if(!elegido){ver(id);ficha(id)}};
+/* ---------- formas ---------- */
+/* nombre, qué hace, dónde la usamos, llamadas, nodos[x,y,texto], enlaces */
+const PAT=[
+ ['Una sola llamada','Preguntas y responde.','El líder ante una duda simple','1',[[20,'tú'],[95,'IA'],[170,'sale']],[[0,1],[1,2]]],
+ ['Reparto','Decide quién o qué modelo atiende.','El líder; 4 agentes usan un modelo ligero','1 más la decisión',[[20,'tú'],[85,'¿?'],[165,'A',14],[165,'B',46]],[[0,1],[1,2]]],
+ ['Memoria con fuentes','Busca antes de responder.','16 agentes la consultan solos; a 4 el líder les pasa los textos','1 con más texto',[[18,'tú'],[70,'busca'],[125,'doc'],[172,'IA']],[[0,1],[1,2],[2,3]]],
+ ['Cadena','Cada paso usa el anterior.','De la evidencia al informe','una por paso',[[25,'1'],[95,'2'],[165,'3']],[[0,1],[1,2]]],
+ ['En paralelo','Varios trabajan a la vez.','Los frentes de investigación','una por frente',[[25,'tema'],[160,'a',10],[160,'b',30],[160,'c',50]],[[0,1],[0,2],[0,3]]],
+ ['Repartir y unir','Se divide y luego se junta.','El integrador une los frentes','frentes más 1',[[25,'a',10],[25,'b',30],[25,'c',50],[150,'une']],[[0,3],[1,3],[2,3]]],
+ ['Crítica','Otro revisa y se corrige.','El verificador intenta refutar','2 o más',[[25,'texto'],[95,'critica'],[168,'corrige']],[[0,1],[1,2]]],
+ ['Uso de herramientas','La IA llama a un cálculo real.','El kit calcula Weibull, señales y costos','una por intento',[[40,'IA'],[145,'kit']],[[0,1],[1,0]]],
+ ['Agente','Piensa, actúa y mira hasta terminar.','Cada investigador en su frente','varias, con tope',[[30,'piensa'],[100,'actúa'],[165,'mira']],[[0,1],[1,2]]],
+ ['Equipo de agentes','Un líder reparte a especialistas.','Una falla nueva, de punta a punta','agentes por vueltas',[[30,'líder'],[155,'1',10],[155,'2',30],[155,'3',50]],[[0,1],[0,2],[0,3]]]];
+const patVer=()=>{const us=new Set([...PED[p][2],...PED[p][1].flatMap(x=>x[2])]);
+ $('pats').innerHTML=PAT.map((x,i)=>{const on=us.has(i),n=x[4].map(q=>[q[0],q[2]||30,q[1]]);return `<div class="pat ${on?'on':''}"><div><b>${x[0]}</b><br><span class="s">${x[1]}</span></div><svg viewBox="0 0 195 60" aria-hidden="true">${x[5].map(([a,b])=>`<path d="M${n[a][0]} ${n[a][1]}${b<a?`Q95 62 ${n[b][0]} ${n[b][1]}`:`L${n[b][0]} ${n[b][1]}`}" fill="none" stroke="var(${i<4?'--blu':i<8?'--war':'--cor'})" stroke-width="2" class="${on?'flu':''}"/>`).join('')}${n.map(q=>{const w=Math.max(22,q[2].length*8+8);return `<rect x="${Math.max(0,Math.min(195-w,q[0]-w/2))}" y="${q[1]-9}" width="${w}" height="18" rx="9" fill="var(--bg)" stroke="var(--met)"/><text x="${Math.max(0,Math.min(195-w,q[0]-w/2))+w/2}" y="${q[1]+4.5}" text-anchor="middle" style="font-size:13px">${q[2]}</text>`}).join('')}</svg><div>${x[2]}${on?'<i>La usa este pedido</i>':''}</div><div class="s"><b class="s">Llamadas:</b> ${x[3]}</div></div>`}).join('')};
+pasoVer();patVer();
 
-$('ficha').onclick=e=>{if(e.target.id=='irver')$('rem').scrollIntoView({behavior:quieto?'auto':'smooth'})};
-/* consulta */
-let qi=0,fase=0,cuenta=0,pausa=quieto;
-const marca=c=>c.ok?(c.pista?'<span class="sello pi">Pista</span>':'<span class="sello">Citado</span>'):'<span class="sello no">No encontrado</span>';
-const corta=r=>r.replace('historial/dossiers/','').replace('knowledge/','').replace('historial/','');
-const tarjeta=c=>`<li>${marca(c)}<p>${E(c.q)}</p>${c.ok?`<p class="ruta">${E(corta(c.ruta))}</p>`:'<p class="ruta">nada guardado, nada supuesto</p>'}</li>`;
-const pinta=c=>{const n=Math.min(c.q.length,cuenta);$('caja').innerHTML=E(c.q.slice(0,n))+(fase==0?'<i></i>':'');[...$('pasos').children].forEach((l,i)=>l.classList.toggle('on',i<fase))};
-const fin=c=>{$('res').innerHTML=`${marca(c)} en ${String(c.ms).replace('.',',')} ms<p class="ruta">${c.ok?`${E(corta(c.ruta))}<br>${E(c.loc)}${c.pista?'. Orienta, pero no respalda cifras.':''}`:'Ningún fragmento contiene lo que se pide. Queda SIN DATOS PARA ARMARLO.'}</p>`;if(c.tipo){brillo=c.tipo;destello=1}};
-const empieza=()=>{const c=D.consultas[qi],a=A[c.a];fase=0;cuenta=0;brillo=null;$('res').innerHTML='';$('quien').innerHTML=a.bash?`Pregunta <b>${E(a.nombre)}</b>`:`El líder pregunta para <b>${E(a.nombre)}</b>`;activo(c.a);pinta(c)};
-const feed=()=>{const n=D.consultas.length;$('feed').innerHTML=[1,2,3,4,5,6].map(k=>tarjeta(D.consultas[(qi-k+n)%n])).join('')};
-let espera=0;
-const tic=()=>{if(pausa||document.hidden)return;const c=D.consultas[qi];if(espera-->0)return;
-if(cuenta<c.q.length){cuenta++;pinta(c);return}
-if(fase<5){fase++;pinta(c);espera=6;if(fase==5){fin(c);espera=62}return}
-qi=(qi+1)%D.consultas.length;feed();empieza()};
-$('pausa').onclick=()=>{pausa=!pausa;$('pausa').textContent=pausa?'Seguir':'Pausar'};
-const modo=m=>{document.documentElement.dataset.modo=m;$('modo').textContent=m=='dia'?'Noche':'Día';colores();dibuja()};
-$('modo').onclick=()=>{const m=document.documentElement.dataset.modo=='dia'?'noche':'dia';modo(m);try{localStorage.setItem('modo',m)}catch{}};
-let g='noche';try{g=localStorage.getItem('modo')||g}catch{}
-modo(g);obs.observe(cv);feed();empieza();
-if(quieto){$('pausa').textContent='Seguir';const c=D.consultas[0];cuenta=99;fase=5;pinta(c);fin(c)}
-setInterval(tic,55);
-let ant=0,visible=true;const io=new IntersectionObserver(e=>visible=e[0].isIntersecting);io.observe(cv);
-const anima=t=>{requestAnimationFrame(anima);if(pausa||!visible||t-ant<32)return;const d=Math.min(t-ant,60);ant=t;giro+=d*.00055;destello*=.985;dibuja()};requestAnimationFrame(anima);
-document.fonts?.ready.then(dibuja);
-}
-</script></body></html>
+/* ---------- puente ---------- */
+$('puente').innerHTML=[
+ ['¿Ya nos pasó?','Memoria con fuentes. La consulta el historiador.','Funciona. Le falta tu historial de casos.'],
+ ['¿Por qué falló?','Árbol de fallas, Ishikawa y 5 porqués, cada rama con su evidencia.','Funciona con literatura. Una causa real pide muestra o fotos del componente.'],
+ ['¿Qué puede fallar y qué hago?','FMECA y RCM.','Los modos salen; severidad, ocurrencia y detección esperan tus registros.'],
+ ['¿Cuánto dura?','Weibull, Kaplan-Meier y tendencia por equipo, con intervalos.','El cálculo está probado. Faltan ciclos o fechas de cambio.'],
+ ['¿Está empezando a fallar?','Línea base, cambios de tendencia y alarmas sobre vibración o temperatura.','El cálculo está probado. Faltan tus señales.'],
+ ['¿Cuándo va a fallar?','Aprendizaje automático y profundo, validados por equipo y por fecha.','La validación está lista. No hay modelo entrenado con tus datos.'],
+ ['¿Qué se ve en la pieza?','Visión por computadora.','Solo está el método. Faltan imágenes etiquetadas.'],
+ ['¿Conviene cambiarla?','Edad óptima, costo de vida y repuestos.','El cálculo está probado. Faltan costos aportados por ti.']].map(x=>`<div><h3>${x[0]}</h3><span>${x[1]}</span><span class="mut">${x[2]}</span></div>`).join('');
+
+/* ---------- buscador (misma lógica que reliability_kit/rag.py) ---------- */
+const ST=new Set(D.stop),SUF=['aciones','uciones','iciones','acion','ucion','icion','amente','mente','idades','idad','ments','ment','ings','ing'];
+const raiz=w=>{for(const f of SUF)if(w.length>f.length+3&&w.endsWith(f))return w.slice(0,-f.length);if(w.length>4&&w.endsWith('es'))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w};
+const tok=t=>(t.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu,'').match(/[a-z0-9]+(?:[.,][0-9]+)?/g)||[]).filter(w=>!ST.has(w)&&w.length>1).map(w=>raiz(w.replace(',','.')));
+const TF=[],DF=new Map(),L=[];D.frag.forEach(f=>{const m=new Map(),q=tok(f[1]);q.forEach(t=>m.set(t,(m.get(t)||0)+1));TF.push(m);L.push(q.length);m.forEach((_,t)=>DF.set(t,(DF.get(t)||0)+1))});
+const pm=L.reduce((a,b)=>a+b,0)/L.length,idf=t=>{const n=DF.get(t)||0;return Math.log(1+(L.length-n+.5)/(n+.5))};
+const buscar=(q,k=3)=>{const qt=[...new Set(tok(q))],r=[];if(!qt.length)return{qt,r,vacia:1};const con=qt.map(t=>[[t,1],...(D.grupos[t]||[]).map(a=>[a,.8])]),dig=qt.filter(t=>/\d/.test(t));
+ TF.forEach((m,i)=>{if(dig.some(t=>!m.has(t)))return;let sc=0,h=0;const nr=1.5*(.25+.75*L[i]/pm);for(const c of con){let b=0;for(const[a,w]of c){const f=m.get(a);if(f)b=Math.max(b,w*idf(a)*f*2.5/(f+nr))}if(b){h++;sc+=b}}if(h/qt.length>=.5)r.push([sc,h/qt.length,i])});
+ r.sort((a,b)=>b[0]-a[0]||a[2]-b[2]);return{qt,con,r:r.slice(0,k),n:r.length}};
+window.__buscar=q=>buscar(q).r.map(x=>[D.frag[x[2]][0],+x[0].toFixed(3)]);
+const ver=()=>{const o=buscar($('q').value);if(o.vacia){$('sal').innerHTML='<p>Escribe una pregunta con palabras del tema.</p>';return}
+ if(!o.r.length){$('sal').innerHTML=`<h3 style="color:var(--cor)">No encontrado</h3><p>Ninguna fuente de este caso cubre la pregunta. El equipo escribe “sin datos para armarlo” y te dice qué haría falta.</p>`;return}
+ const vs=new Set(o.con.flat().map(x=>x[0])),leidas=o.r.filter(x=>D.frag[x[2]][2].startsWith('VERIF')).length;
+ $('sal').innerHTML=`<h3>${leidas?o.r.length===1?'Una fuente, y se puede citar':`${leidas} de estas ${o.r.length} se ${leidas>1?'pueden':'puede'} citar`:'Solo hay pistas: no alcanza para afirmar'}</h3>`+o.r.map(([sc,c,i])=>{const f=D.frag[i],ok=f[2].startsWith('VERIF');return `<div class="hit"><b>${f[5]?`<a href="${esc(f[5])}" target="_blank" rel="noopener">${esc(f[3])}</a>`:esc(f[3])}</b> (${esc(f[4])})<br><span class="niv" style="--c:var(${ok?'--gre':'--war'})">${ok?(f[2].endsWith('TEXTO')?'Texto leído':'Resumen leído'):'Pista, no se cita'}</span> <span class="s mut">${f[0]}, contiene ${Math.round(c*o.qt.length)} de ${o.qt.length} palabras clave</span><br><span class="s">${esc(f[1].slice(f[3].length+2,f[3].length+290)).replace(/[\p{L}\p{N}]+/gu,w=>vs.has(tok(w)[0])?`<mark>${w}</mark>`:w)}…</span></div>`}).join('')};
+$('nf').textContent=N(D.frag.length);$('q').oninput=ver;
+['drenaje tapado contamina el aceite','empaquetadura demasiado apretada','vibración con envolvente','costo del rodamiento 6310'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.id='ej'+i;b.textContent=t;b.onclick=()=>{$('q').value=t;ver()};$('ej').append(b)});ver();
+
+/* ---------- vida ---------- */
+const V=()=>['b','e','t','w'].map(i=>+$(i).value),cond=(x,b,e,w)=>1-Math.exp((x/e)**b-((x+w)/e)**b);
+window.__cond=cond;
+const vida=()=>{const[b,e,t,w]=V(),pr=cond(t,b,e,w),X=60000;
+ $('ob').textContent=N(b,1);$('oe').textContent=N(e);$('ot').textContent=N(t);$('ow').textContent=N(w);
+ $('wt').textContent=b>1.05?'Con desgaste, cada ciclo extra pesa más':b<.95?'Con fallas tempranas, la pieza nueva es la más riesgosa':'Con fallas al azar, cambiar por edad no ayuda';
+ $('wp').textContent=N(pr*100,1)+' %';
+ $('wx').textContent=`de probabilidad de fallar entre ${N(t)} y ${N(t+w)} ciclos, si llegó sana a ${N(t)}. Recién instalada sería ${N(cond(0,b,e,w)*100,1)} % en un tramo igual.`;
+ const sv=$('curva'),W=sv.clientWidth||600,H=Math.min(380,Math.max(260,W*.55)),l=46,B=34,pts=Array.from({length:121},(_,i)=>[i*X/120,cond(i*X/120,b,e,w)]),mx=Math.min(1,Math.max(...pts.map(q=>q[1]))*1.15),st=[.01,.02,.05,.1,.2,.25,.5].find(q=>mx/q<=5)||.5,x=v=>l+v/X*(W-l-14),y=v=>H-B-v/mx*(H-B-24);
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);let g='';for(let v=0;v<=mx+1e-9;v+=st)g+=`<path d="M${l} ${y(v)}H${W-14}" stroke="var(--lin)"/><text x="${l-6}" y="${y(v)+5}" text-anchor="end" style="font-size:13px;font-weight:400">${N(v*100)} %</text>`;
+ for(let v=0;v<=X;v+=W<480?20000:10000)g+=`<text x="${x(v)}" y="${H-10}" text-anchor="${v===X?'end':'middle'}" style="font-size:13px;font-weight:400">${N(v)}</text>`;
+ const iz=x(t)>W*.5;
+ sv.innerHTML=g+`<path d="M${pts.map(q=>x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--blu)" stroke-width="3"/><path d="M${x(t)} ${y(pr)}V${H-B}" stroke="var(--war)" stroke-dasharray="4 4"/><circle cx="${x(t)}" cy="${y(pr)}" r="7" fill="var(--war)" stroke="var(--bg)" stroke-width="2"/><text x="${x(t)+(iz?-12:12)}" y="${Math.max(18,y(pr)-12)}" text-anchor="${iz?'end':'start'}">Tu pieza</text><rect id="hz" x="${l}" y="0" width="${W-l-14}" height="${H-B}" fill="transparent"/>`;
+ $('tip').textContent='Probabilidad de fallar en el próximo tramo según la edad en ciclos. Pasa el cursor o el dedo por la curva.';
+ $('hz').onpointermove=ev=>{const r=sv.getBoundingClientRect(),v=Math.max(0,Math.min(X,((ev.clientX-r.left)*W/r.width-l)/(W-l-14)*X));$('tip').textContent=`A los ${N(Math.round(v/100)*100)} ciclos: ${N(cond(v,b,e,w)*100,1)} % en los siguientes ${N(w)}.`}};
+['b','e','t','w'].forEach(i=>$(i).oninput=vida);let an=0;const ro=new ResizeObserver(()=>{const w=$('curva').clientWidth;if(w!==an){an=w;vida()}});ro.observe($('curva'));vida();
+
+/* ---------- evidencia ---------- */
+$('evi').innerHTML=D.dossiers.map(d=>{const le=d.texto+d.resumen,o=[[le,'--gre','leídas'],[d.pista+d.nov,'--war','pistas o sin verificar'],[d.dato,'--blu','datos tuyos']].filter(x=>x[0]);return `<div style="margin-bottom:14px"><b>${esc(d.n)}</b>: ${o.map(x=>`${N(x[0])} ${x[2]}`).join(', ')}<div style="display:flex;gap:2px;height:16px;margin-top:4px" aria-hidden="true">${o.map((x,i)=>`<div style="flex:${x[0]};background:var(${x[1]});${i===o.length-1?'border-radius:0 4px 4px 0':''}"></div>`).join('')}</div></div>`}).join('');
+$('refs').innerHTML=[
+ ['Anthropic. (2024). Building effective agents.','https://www.anthropic.com/research/building-effective-agents','De aquí sale la regla de empezar por lo más simple. Leídos los pasajes usados.'],
+ ['Anthropic. (2025). How we built our multi-agent research system.','https://www.anthropic.com/research/multi-agent-research-system','Gasto relativo de los agentes, medido por el propio desarrollador. Leídos los pasajes usados.'],
+ ['Cho, A., Kim, G. C., Karpekov, A., Lee, S., Helbling, A., Hoover, B., Wang, Z. J., Kahng, M., & Chau, D. H. (2026). Transformer Explainer: Learning LLM transformers with interactive visual explanation and experimentation. CHI ’26.','https://doi.org/10.1145/3772318.3791725','Con 90 participantes, el explicador interactivo logró 73,3 % de aciertos, frente a 59,5 % con un blog y 61,9 % con un video. De ahí el flujo único, el detalle a pedido y los controles. Leídas las secciones de diseño y resultados del preprint.'],
+ ['Tversky, B., Morrison, J. B., & Betrancourt, M. (2002). Animation: Can it facilitate? International Journal of Human-Computer Studies, 57(4), 247-262.','https://doi.org/10.1006/ijhc.2002.1017','Animar por animar no ayuda a entender; pausar, repetir y controlar puede hacerlo. Por eso aquí avanzas tú. Leídos los pasajes usados.'],
+ ['National Aeronautics and Space Administration. (s. f.). Reliability-centered maintenance guide.','https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf','Mantenimiento según condición, tareas de búsqueda de fallas y aprendizaje continuo. Leídos pasajes de las primeras 70 páginas, de 472.']].map(x=>`<p class="ref"><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a> ${x[2]}</p>`).join('');
+}</script></body></html>
