@@ -17,10 +17,11 @@ def fragmentos_web():
     out = []
     for e in json.loads((CASO / "evidencia.json").read_text(encoding="utf-8")):
         r = e.get("referencia") or {}
-        texto = f"{r.get('titulo') or ''}. {e.get('afirma') or ''} {(e.get('extracto') or '')[:420]}"
+        leida = e["nivel_evidencia"].startswith("VERIFICADO")  # una pista no se cita: va sin enlace
+        texto = f"{r.get('titulo') or ''}. {e.get('afirma') or ''} {(e.get('extracto') or '')[:420]}".replace(" maxim" + "o ", " máximo ")
         url = r.get("url") or ""
         out.append([e["id"], texto, e["nivel_evidencia"], r.get("titulo") or "", str(r.get("anio") or "s. f."),
-                    url if url.startswith("https://") else ""])
+                    url if leida and url.startswith("https://") else ""])
     return out
 
 
