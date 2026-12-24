@@ -135,3 +135,5 @@ Con solo nombrar un componente y su modo de falla (`/modo-de-falla`), el líder 
 `tablero_vivo.html` explica de forma interactiva cómo trabaja la confiabilidad con los 20 agentes: bomba con controles y evidencia por eslabón, ruta del pedido, formas de usar la IA, herramientas y lo que les falta, buscador que funciona en la página (misma lógica que `reliability_kit/rag.py`) y curva de vida con valores de ejercicio.
 Para actualizarlo, desde la raíz: `PYTHONPATH=tools/reliability python docs/agentes/tablero/datos.py <pruebas aprobadas>` y luego `PYTHONPATH=tools/reliability python docs/agentes/tablero/armar.py`.
 Si cambia `rag.py`, hay que cambiar también la función `buscar` de `plantilla.html`.
+
+`tablero_corto.html` es la versión corta para operadores y jefatura: seis escenas animadas. Sale del mismo `armar.py` con `plantilla_corta.html`.

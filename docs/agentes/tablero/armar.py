@@ -39,3 +39,9 @@ if __name__ == "__main__":
     html = (d / "plantilla.html").read_text(encoding="utf-8").replace("/*DATOS*/", j)
     (d.parent / "tablero_vivo.html").write_text(html, encoding="utf-8")
     print(len(html) // 1024, "KB")
+    # Versión corta: solo los conteos del caso
+    leidas = sum(f[2].startswith("VERIFICADO") for f in fragmentos_web())
+    total = len(fragmentos_web())
+    corta = (d / "plantilla_corta.html").read_text(encoding="utf-8").replace(
+        "/*CORTO*/", json.dumps({"total": total, "leidas": leidas, "pistas": total - leidas}))
+    (d.parent / "tablero_corto.html").write_text(corta, encoding="utf-8")

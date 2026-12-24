@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8">
+<title>La pista del goteo</title>
+<meta name="claude:search" content="Presentación corta de seis escenas animadas para operadores y jefatura. Explica cómo un goteo puede llegar al rodamiento de una bomba, cómo 20 agentes de IA investigan y filtran fuentes, qué no está probado y qué hacer. Pantalla completa con dibujo de bomba y puntos en movimiento; se avanza con botones o flechas. También: historia interactiva, versión corta, diapositivas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#cfe5f5;--pan:#fff;--ink:#0d2438;--mut:#3e5a72;--lin:#9fc0d8;--blu:#1a6ba5;--gre:#1f7449;--war:#99500a;--cor:#b2361f;--met:#8fa8bb;--met2:#5e7a90;--agua:#2f93d6;--oil:#e0aa48;--son:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1a29;--pan:#14304a;--ink:#f0f7fc;--mut:#a9c0d3;--lin:#33536e;--blu:#8cc6f0;--gre:#86dcb0;--war:#f6bd84;--cor:#ff9a85;--met:#6b879d;--met2:#36536a;--agua:#55b6f3;--oil:#d29c42;--son:#0a1a29}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:14px max(16px,3.5vw)}
+header{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.35}header b{display:block}
+button,a.b{font:inherit;font-size:16px;color:inherit;min-height:46px;padding:9px 16px;border:1px solid var(--lin);background:var(--pan);border-radius:8px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+button:disabled{opacity:.4;cursor:default}button[aria-pressed=true],.pri{background:var(--blu)!important;color:var(--son)!important;border-color:var(--blu);font-weight:700}
+#modo{flex:none;font-size:14px}:focus-visible{outline:3px solid var(--war);outline-offset:2px}
+#esc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:3vw;align-items:center;padding-block:10px}
+h1{font-size:clamp(30px,min(4.5vw,8vh),66px);line-height:1.03;font-weight:800;font-stretch:112%;margin:0 0 .4em;text-wrap:balance}
+p{margin:0 0 14px;max-width:46ch}.fila{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.src{font-size:14px;color:var(--mut)}a{color:var(--blu)}
+#txt{animation:ent .55s cubic-bezier(.2,.8,.2,1)}@keyframes ent{from{opacity:0;transform:translateY(18px)}}
+#vis{position:relative;height:min(68vh,660px)}#vis>*{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+.fuera{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .6s,visibility 0s .6s!important}
+svg text{fill:var(--ink);font-weight:700;font-size:17px}
+#bomba path,#bomba rect,#bomba circle{transition:fill .8s,opacity .8s,transform .9s cubic-bezier(.3,.7,.2,1)}
+.flu{stroke-dasharray:4 9;animation:f .8s linear infinite}@keyframes f{to{stroke-dashoffset:-26}}
+.gira{stroke-dasharray:16 12;animation:g 1.2s linear infinite}@keyframes g{to{stroke-dashoffset:-28}}
+.got{animation:c 1s ease-in infinite}@keyframes c{from{transform:translateY(0)}to{transform:translateY(80px)}}
+.pul{animation:p 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{50%{transform:scale(1.18)}}
+#cad{display:flex;flex-direction:column;justify-content:center;list-style:none;margin:0;padding:0}
+#cad li{display:flex;align-items:center;gap:16px;font-weight:700;font-size:clamp(17px,2vw,25px);line-height:1.2;padding:clamp(7px,1.5vh,16px) 0;animation:ent .5s backwards;position:relative}
+#cad i{flex:none;width:clamp(38px,6vh,56px);aspect-ratio:1;border-radius:50%;background:var(--gre)}#cad li:not(:last-child)::after{content:"";position:absolute;left:clamp(16px,2.7vh,25px);top:calc(50% + clamp(19px,3vh,28px));height:calc(100% - clamp(38px,6vh,56px));border-left:5px solid var(--gre)}
+#cad li.no i{background:none;border:4px dashed var(--cor);display:grid;place-items:center;font-style:normal}#cad li.no i::before{content:"?";color:var(--cor)}#cad li.no::after{border-left:5px dotted var(--cor)!important}#cad small{display:block;font-weight:500;font-size:15px;color:var(--mut)}#cad .no small{color:var(--cor)}
+ol.hac{margin:0 0 14px;padding-left:1.3em;max-width:50ch}ol.hac li{margin-bottom:6px;padding-left:4px}
+nav{display:flex;align-items:center;gap:10px}#pun{flex:1;display:flex;gap:5px}#pun button{flex:1;min-height:44px;padding:0;border:0;background:none}#pun button::before{content:"";display:block;height:7px;border-radius:4px;background:var(--lin)}#pun .ya::before{background:var(--blu)}
+@media(max-width:860px){#esc{grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}#vis{height:min(44vh,430px)}#vis.baja{height:clamp(200px,29vh,340px)}svg text{font-size:23px}h1{font-size:clamp(28px,7.6vw,46px)}body{font-size:17px}
+#app{padding-bottom:0}nav{position:sticky;bottom:0;background:var(--bg);padding-block:8px;flex-wrap:wrap}#pun{flex:1 0 100%;order:-1}#pun button{min-height:26px}nav button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<header><div>Falla del paquete de rodamientos en bombas con prensaestopa<b>HOWK RIOS - CONFIABILIDAD</b></div><button id="modo" type="button">Modo día</button></header>
+<main id="esc"><div id="txt" aria-live="polite"></div><div id="vis"><svg id="bomba" viewBox="0 0 640 400" role="img" aria-label="Corte de una bomba con prensaestopa, drenaje y rodamientos"></svg><canvas id="cv" role="img"></canvas><ol id="cad"></ol></div></main>
+<nav aria-label="Escenas"><button id="ant" type="button">Atrás</button><div id="pun"></div><button id="play" type="button">Reproducir</button><button id="sig" type="button" class="pri">Siguiente</button></nav>
+</div><script>{
+const D=/*CORTO*/,$=i=>document.getElementById(i),R=document.documentElement,calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gu=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let col={};const tema=m=>{R.dataset.theme=m;$('modo').textContent=m==='dark'?'Modo día':'Modo noche';const c=getComputedStyle(R);for(const k of['ink','mut','blu','gre','war','cor','lin','pan','son'])col[k]=c.getPropertyValue('--'+k).trim()};
+tema(gu('modo')==='light'?'light':'dark');
+let n=0,dr='tapado',voto='',rol='op',rel=0;
+const DET='https://claude.ai/artifact/3KNYfH8AYwJUVDAeFFpTgi',F1='<a href="https://doi.org/10.1002/j.1551-8701.2005.tb02720.x" target="_blank" rel="noopener">Stubbart (2005)</a>';
+const VOT={rod:['Rodamiento','Ahí se ve el daño. Pero el agua pudo venir de al lado.'],pre:['Prensaestopa','De ahí sale el goteo, y gotear un poco es normal. Falta ver a dónde va.'],dre:['Drenaje','Buena pista. Si se tapa, el agua ya no tiene salida.']};
+const btn=(id,t,on)=>`<button type="button" id="${id}" aria-pressed="${on}">${t}</button>`;
+const ESC=[
+ {v:'bomba',cam:[0,20,640,372],h:'El rodamiento falla. La pista puede estar en el goteo de al lado',
+  c:()=>`<p>¿Dónde buscarías primero?</p><div class="fila">${Object.entries(VOT).map(([k,x])=>btn('v-'+k,x[0],voto===k)).join('')}</div><p style="min-height:3em">${voto?VOT[voto][1]:''}</p>`},
+ {v:'bomba',cam:[268,140,330,222],h:()=>dr==='tapado'?'Con el drenaje tapado, el agua llega al aceite':'Con el drenaje libre, el agua tiene por dónde salir',
+  c:()=>`<p>Pruébalo tú.</p><div class="fila">${btn('d-tapado','Drenaje tapado',dr==='tapado')}${btn('d-libre','Drenaje libre',dr==='libre')}</div><p class="src">El camino con drenaje tapado lo describe ${F1}, revista técnica. Es experiencia de campo, no un ensayo. El dibujo no tiene escala.</p>`},
+ {v:'red',h:'Veinte agentes listos: cada falla llama a los que necesita',c:()=>`<p>Un líder recibe la falla y la divide. Unos buscan, otros analizan y otros intentan tumbar el resultado.</p><p class="src">Cada punto es una de las ${D.total} fuentes registradas en este caso. En su traza guardada constan 8 agentes.</p>`},
+ {v:'filtro',h:`De ${D.total} fuentes, solo ${D.leidas} sirven de respaldo`,c:()=>`<p>Son las que el equipo pudo leer, al menos en su resumen. Las otras ${D.pistas} quedan como pistas y no prueban nada.</p>`},
+ {v:'cad',h:'Lo que no está probado, se dice',c:()=>'<p>Ninguna fuente leída prueba que un mal ajuste sea lo que inicia el daño. El resto del camino tiene respaldo, aunque no en un ensayo con bombas.</p><p><b>Tus registros pueden cerrar ese vacío.</b></p>'},
+ {v:'bomba',cam:[0,20,640,372],h:'Tres miradas y un registro cambian lo que sabemos',c:()=>`<div class="fila">${btn('r-op','Si operas',rol==='op')}${btn('r-je','Si diriges',rol==='je')}</div>${rol==='op'?'<ol class="hac"><li><b>Goteo:</b> anota si hay mucho, poco o nada.</li><li><b>Drenaje:</b> avisa si está tapado.</li><li><b>Protector de agua:</b> avisa si falta.</li></ol><p>Pon siempre la fecha y la bomba.</p>':'<ol class="hac"><li>Pide que el goteo se registre en días fijos, no solo cuando hay fuga.</li><li>Guarda fecha y motivo de cada ajuste y cambio.</li><li>En cada desarme, anota si hay agua en el aceite.</li></ol><p>Con suficientes fallas registradas se puede calcular cuánto duran.</p>'}<a class="b pri" href="${DET}" target="_blank" rel="noopener">Ver el modelo detallado</a>`}];
+$('cad').innerHTML=[['Mal ajuste del prensaestopa','Sin prueba de que inicie el daño',1],['El líquido se junta en el soporte','Experiencia de campo publicada'],['El agua llega al aceite','Experiencia de campo publicada'],['El aceite protege menos','Estudio de lubricación en rodamientos'],['El rodamiento se corroe y se descascara','Análisis de falla en otra máquina']].map((x,i)=>`<li class="${x[2]?'no':''}" style="animation-delay:${i*.35}s"><i></i><span>${x[0]}<small>${x[1]}</small></span></li>`).join('');
+
+/* bomba */
+const dib=()=>{const t=n===5?false:dr==='tapado',fin=n===5,a=[0,1,2,3,4].map(i=>[134,204].map(y=>`<rect x="${206+i*18}" y="${y}" width="15" height="22" rx="2" fill="var(--war)"/>`).join('')).join('');
+ const rod=x=>[118,212].map(y=>`<rect x="${x}" y="${y}" width="42" height="34" rx="3" fill="var(--met)"/><circle class="${n===0?'pul':''}" cx="${x+21}" cy="${y+17}" r="12" fill="var(${t?'--cor':'--gre'})"/>`).join('');
+ const num=(x,y,k)=>`<circle class="pul" cx="${x}" cy="${y}" r="17" fill="var(--ink)"/><text x="${x}" y="${y+7}" text-anchor="middle" style="fill:var(--bg);font-size:20px">${k}</text>`;
+ $('bomba').innerHTML=`<path d="M30 180C30 90 90 50 150 54L192 92V268L150 306C90 310 30 270 30 180zM0 146H60V214H0z" fill="var(--met2)"/><path d="M48 180C48 110 95 76 142 78L176 108V252L142 282C95 284 48 250 48 180z" fill="var(--agua)" opacity=".35"/><path d="M96 106C120 112 138 140 142 158H160V202H142C138 220 120 248 96 254C108 226 108 134 96 106z" fill="var(--blu)"/><path d="M8 180H78" stroke="var(--agua)" stroke-width="6" class="flu"/>
+ <path d="M192 112H304V132H200V228H304V248H192z" fill="var(--met2)"/>${a}<path d="M304 126h12v-18h9v144h-9v-18h-12z" fill="var(--met)"/>
+ <path d="M390 120H406V96H590V268H406V328H366V394H346V328H304V262H314V312H390z" fill="var(--met2)"/><rect x="406" y="112" width="168" height="142" fill="var(--pan)"/><rect x="406" y="222" width="168" height="32" fill="${t?'color-mix(in srgb,var(--oil) 35%,var(--agua))':'var(--oil)'}"/>${rod(418)}${rod(520)}
+ <rect x="314" y="262" width="76" height="50" fill="var(--agua)" style="transform-origin:0 312px;transform:scaleY(1)" id="nivel"/>
+ ${t?'<path d="M378 254C388 232 400 238 424 244" stroke="var(--agua)" stroke-width="7" fill="none" class="flu"/>':'<path d="M356 314V394" stroke="var(--agua)" stroke-width="8" class="flu"/>'}
+ <rect x="150" y="160" width="462" height="40" fill="var(--met)"/><path d="M150 168H612" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M150 190H612" stroke="var(--met2)" stroke-width="3" class="gira"/><path d="M372 118h10v124h-10z" fill="var(--blu)"/>
+ ${[0,1,2,3].map(i=>`<path class="got" style="animation-delay:${-i*.25}s" d="M${332+(i%3)*11} 212q-6 9 0 13q6 -4 0 -13z" fill="var(--agua)"/>`).join('')}${t?'<rect class="pul" x="344" y="330" width="24" height="20" rx="3" fill="var(--cor)"/>':''}
+ ${n===0?'<text x="238" y="92" text-anchor="middle">Prensaestopa</text><text x="504" y="82" text-anchor="middle">Rodamientos</text><text x="334" y="368" text-anchor="end">Drenaje</text>':n===1?`<text x="492" y="${215-4}" text-anchor="middle" style="font-size:13px">${t?'Aceite con agua':'Aceite'}</text><text x="340" y="348" text-anchor="end" style="font-size:13px">${t?'Tapado':'Libre'}</text>`:num(337,86,1)+num(320,372,2)+num(377,86,3)}`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=$('nivel');if(v)v.style.transform=`scaleY(${t?1:.12})`}))};
+let vb=[0,20,640,372],vt=vb;
+/* puntos */
+const cv=$('cv'),cx=cv.getContext('2d');let W=1,H=1,T=0;
+const P=Array.from({length:D.total},(_,i)=>({x:.5,y:.5,a:Math.random()*6.283,r:Math.sqrt(Math.random()),s:.15+Math.random()*.25,f:Math.random(),g:i%5,ok:i<D.leidas}));
+const GR=[['Preparan',3],['Investigan',5],['Analizan',5],['Entregan',3],['Controlan',3]];
+const medir=()=>{const d=Math.min(2,devicePixelRatio||1),b=cv.getBoundingClientRect();W=b.width||1;H=b.height||1;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const letra=(t,x,y,s,c)=>{cx.fillStyle=c;cx.font=`800 ${s}px Archivo,"Segoe UI",sans-serif`;cx.fillText(t,x,y)};
+const cuadro=ms=>{T=ms/1000;const E=ESC[n];
+ if(E.cam){vt=E.cam;vb=vb.map((v,i)=>calma?vt[i]:v+(vt[i]-v)*.07);$('bomba').setAttribute('viewBox',vb.join(' '))}
+ if(E.v==='red'||E.v==='filtro'){cx.clearRect(0,0,W,H);cx.textAlign='center';const m=Math.min(W,H),c=GR.map((_,i)=>{const a=-1.5708+i*1.2566;return[W/2+Math.cos(a)*Math.min(W*.37,H*.55),H*.5+Math.sin(a)*H*.36]});
+  const izq=Math.min(W*.44,H*.8),cel=W/2-14,nc=Math.max(8,Math.round(Math.sqrt(D.pistas*cel/(H*.68)))),paso=Math.min(cel/nc,H*.7/Math.ceil(D.pistas/nc));
+  if(E.v==='red'){cx.lineWidth=2;cx.strokeStyle=col.lin;c.forEach(q=>{cx.beginPath();cx.moveTo(W/2,H/2);cx.lineTo(q[0],q[1]);cx.stroke()})}
+  P.forEach((p,i)=>{let x,y;if(E.v==='red'){const u=(T*p.s*.5+p.f)%1,k=u<.55?u/.55:1,q=c[p.g],e=k*k*(3-2*k),z=m*.115*p.r;x=W/2+(q[0]-W/2)*e+Math.cos(p.a+T*.4)*z;y=H/2+(q[1]-H/2)*e+Math.sin(p.a+T*.4)*z}
+   else{const j=p.ok?i:i-D.leidas;x=(p.ok?0:W/2+14)+(j%nc+.5)*paso;y=H*.26+(Math.floor(j/nc)+.5)*paso}
+   const g=calma?1:E.v==='red'?.06:.03+p.f*.06;p.x+=(x/W-p.x)*g;p.y+=(y/H-p.y)*g;cx.beginPath();cx.arc(p.x*W,p.y*H,E.v==='red'?Math.max(2,m*.006):paso*.36,0,7);
+   if(E.v==='red'||p.ok){cx.fillStyle=E.v==='red'?col.blu:col.gre;cx.globalAlpha=E.v==='red'?.75:1;cx.fill()}else{cx.strokeStyle=col.war;cx.globalAlpha=.75;cx.lineWidth=1.5;cx.stroke()}cx.globalAlpha=1});
+  if(E.v==='red'){const s=Math.max(15,Math.min(22,W*.035)),R0=m*.026;c.forEach((q,i)=>{for(let k=0;k<GR[i][1];k++){const a=k*6.283/GR[i][1]-1.57;cx.beginPath();cx.arc(q[0]+Math.cos(a)*m*.062,q[1]+Math.sin(a)*m*.062,R0,0,7);cx.fillStyle=[col.war,col.blu,col.gre,col.war,col.cor][i];cx.fill();cx.lineWidth=3;cx.strokeStyle=col.son;cx.stroke()}letra(GR[i][0],q[0],q[1]+m*.062+R0+s*1.05,s,col.ink)});
+   cx.beginPath();cx.arc(W/2,H/2,m*.075,0,7);cx.fillStyle=col.ink;cx.fill();letra('Líder',W/2,H/2+m*.013,Math.max(13,m*.036),R.dataset.theme==='dark'?'#0a1a29':'#fff')}
+  else{cx.textAlign='left';const s=Math.min(H*.17,W*.13);letra(D.leidas,0,s*.85,s,col.gre);letra(D.pistas,W/2+14,s*.85,s,col.war);const t=Math.max(14,Math.min(20,W*.032));letra('leídas',2,s*.85+t*1.4,t,col.ink);letra('solo pistas',W/2+16,s*.85+t*1.4,t,col.ink)}}
+ requestAnimationFrame(cuadro)};
+const texto=ani=>{const E=ESC[n],t=$('txt');t.innerHTML=`<h1>${typeof E.h==='function'?E.h():E.h}</h1>${E.c()}`;if(ani){t.style.animation='none';t.offsetWidth;t.style.animation=''}
+ const on=(id,f)=>{const b=$(id);if(b)b.onclick=()=>{parar();f();texto();if(E.v==='bomba')dib();$(id).focus()}};
+ Object.keys(VOT).forEach(k=>on('v-'+k,()=>voto=k));['tapado','libre'].forEach(k=>on('d-'+k,()=>dr=k));['op','je'].forEach(k=>on('r-'+k,()=>rol=k))};
+const ir=i=>{n=Math.max(0,Math.min(ESC.length-1,i));const v=ESC[n].v;if(n<2)dr='tapado';
+ $('vis').classList.toggle('baja',n===0||n===5);$('bomba').classList.toggle('fuera',v!=='bomba');cv.classList.toggle('fuera',v!=='red'&&v!=='filtro');$('cad').classList.toggle('fuera',v!=='cad');
+ cv.setAttribute('aria-label',v==='red'?'Las fuentes viajan del líder a cinco grupos de agentes':`${D.leidas} fuentes leídas y ${D.pistas} pistas`);
+ if(v==='cad'){const c=$('cad');c.innerHTML=c.innerHTML}if(v==='bomba')dib();texto(1);
+ $('pun').innerHTML=ESC.map((_,k)=>`<button type="button" class="${k<=n?'ya':''}" aria-label="Escena ${k+1} de ${ESC.length}" ${k===n?'aria-current="step"':''}></button>`).join('');[...$('pun').children].forEach((b,k)=>b.onclick=()=>{parar();ir(k)});
+ $('ant').disabled=!n;$('sig').disabled=n===ESC.length-1;if(innerWidth<861)scrollTo(0,0)};
+const parar=()=>{clearInterval(rel);rel=0;$('play').textContent='Reproducir'};
+$('ant').onclick=()=>{parar();ir(n-1)};$('sig').onclick=()=>{parar();ir(n+1)};
+$('play').onclick=()=>{if(rel)return parar();if(n===ESC.length-1)ir(0);$('play').textContent='Pausar';rel=setInterval(()=>{if(n===ESC.length-1)return parar();ir(n+1);if(n===ESC.length-1)parar()},9000)};
+$('modo').onclick=()=>{const m=R.dataset.theme==='dark'?'light':'dark';tema(m);gu('modo',m)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){parar();ir(n+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){parar();ir(n-1)}});
+let x0=null,y0=0;$('vis').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});$('vis').addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,h=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(h)){parar();ir(n+(d<0?1:-1))}},{passive:true});
+const ro=new ResizeObserver(medir);ro.observe($('vis'));medir();ir(0);requestAnimationFrame(cuadro);
+}</script></body></html>
