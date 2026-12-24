@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipo de confiabilidad en vivo</title>
+<meta name="claude:search" content="Tablero animado que muestra cómo trabajan 20 agentes de confiabilidad con una memoria común. Un remolino de puntos representa los fragmentos guardados, una consulta se escribe sola y sigue sus pasos hasta la cita o el no encontrado. Al tocar un agente se ve qué parte de la memoria puede leer. Estilo oscuro tipo centro de control.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1014;--pan:#101a20;--ink:#eef5f8;--mut:#9db0ba;--lin:#24343d;--azul:#8ccbf5;--coral:#ff8b73;--ambar:#ffd06b;--verde:#8fe0ab;--sobre:#0a1014}
+:root[data-modo=dia]{color-scheme:light;--bg:#f4f9fc;--pan:#fff;--ink:#14232b;--mut:#4d626d;--lin:#cbdde7;--azul:#1f6fa8;--coral:#bf4327;--ambar:#8a6100;--verde:#24774a;--sobre:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+main,header{max-width:1320px;margin:auto;padding:0 16px}
+header{padding-top:12px}
+.tira{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13px;padding-bottom:10px;border-bottom:1px solid var(--lin)}
+.tira b{color:var(--ink)}.tira .fin{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--lin);border-radius:4px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--azul)}:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+h1{font:800 clamp(34px,7.4vw,76px)/1 Archivo,"Arial Black",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:18px 0 10px}
+.sub{font-size:16px;color:var(--mut);max-width:68ch;margin:0 0 6px}.firma{font-weight:700;color:var(--azul);margin:0 0 16px}
+h2{font:700 15px/1.3 inherit;font-family:inherit;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2 span{font-weight:400;color:var(--mut);font-size:13px}
+section{background:var(--pan);border:1px solid var(--lin);border-radius:6px;padding:14px}
+main{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+/* remolino */
+#rem{position:relative;padding:0;overflow:hidden}#rem h2{padding:14px 14px 0;margin:0}
+canvas{display:block;width:100%;height:clamp(430px,66vh,620px)}
+#ver{margin:0;padding:0 14px 14px;color:var(--mut);min-height:4.5em}#ver b{color:var(--ink)}
+/* consulta */
+#caja{border:1px solid var(--azul);border-radius:4px;padding:10px;min-height:4.4em;font-size:16px}
+#caja i{display:inline-block;width:.55em;height:1.1em;background:var(--ambar);vertical-align:-.15em}
+#quien{color:var(--mut);margin:0 0 8px}#quien b{color:var(--verde)}
+.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0;padding:0;list-style:none;font-size:13px;text-align:center}
+.pasos li{border-top:4px solid var(--lin);padding-top:5px;color:var(--mut)}.pasos li.on{border-color:var(--azul);color:var(--ink)}
+#res{min-height:7.6em;border-left:0;margin:0}
+.sello{display:inline-block;padding:1px 8px;border-radius:3px;font-weight:700;background:var(--azul);color:var(--sobre)}
+.sello.no{background:var(--ambar)}.sello.pi{background:none;color:var(--ambar);box-shadow:inset 0 0 0 1px var(--ambar)}
+.ruta{overflow-wrap:anywhere;color:var(--mut)}
+ol.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}ol.feed li{border:1px solid var(--lin);border-radius:5px;padding:8px 10px}
+ol.feed p{margin:4px 0 0}
+/* agentes */
+.grupo{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px;align-content:start}.grupo>p{margin:0;color:var(--mut)}
+.bots{display:flex;flex-wrap:wrap;gap:6px}.bots button.act{background:var(--verde);color:var(--sobre);border-color:var(--verde)}
+.bots button[aria-pressed=true]{border-color:var(--ambar);box-shadow:inset 0 0 0 1px var(--ambar)}
+#ficha{border-top:1px solid var(--lin);padding-top:12px;margin:0;min-height:8em}#ficha b{font-size:16px}
+/* recorrido */
+.ruta6{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
+.ruta6 li{border:1px solid var(--lin);border-radius:5px;padding:12px;transition:background .3s}
+.ruta6 b{display:block;font-size:15px}.ruta6 em{font-style:normal;color:var(--mut)}
+.ruta6 li.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.fila{margin:0 0 12px}.fila p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}
+.bar{display:flex;height:16px;background:var(--lin);border-radius:2px;overflow:hidden}.bar i{height:100%}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:13px;margin:0}.ley i{display:inline-block;width:11px;height:11px;margin-right:6px}
+.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.num b{display:block;font:800 34px/1.05 Archivo,"Arial Black",sans-serif}.num p{margin:0;color:var(--mut)}
+.arb{margin:0;padding:0;list-style:none}.arb li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--lin)}.arb li:first-child{color:var(--coral);font-weight:700}.arb small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.lim{margin:0;padding-left:18px}.lim li{margin-bottom:8px}
+footer{max-width:1320px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
+@media(min-width:640px){.ruta6{grid-template-columns:repeat(2,minmax(0,1fr))}.num{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){main{grid-template-columns:repeat(12,minmax(0,1fr))}
+#con{grid-column:1/4;grid-row:1}#rem{grid-column:4/10;grid-row:1/3}#fee{grid-column:10/13;grid-row:1/3}#arb{grid-column:1/4;grid-row:2}main{grid-template-rows:auto 1fr}canvas{height:720px}#rec,#nus{grid-column:1/13}#age{grid-column:1/13}#grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}#dos{grid-column:1/8}#lim{grid-column:8/13}
+.ruta6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+<div class="tira"><span>Repetición de consultas reales, medidas el <b id="fecha"></b></span><span class="fin"><button id="pausa">Pausar</button><button id="modo" aria-label="Cambiar entre día y noche">Día</button></span></div>
+<h1>20 agentes, una memoria</h1>
+<p class="sub">Tú das la falla. El equipo busca, calcula y verifica. Lo que encuentra trae su cita; si no hay fuente, lo dice y no lo inventa.</p>
+<p class="firma">HOWK RIOS - CONFIABILIDAD</p>
+</header>
+<main>
+<section id="con"><h2>Consulta en curso</h2><p id="quien"></p><div id="caja"></div>
+<ol class="pasos" id="pasos"><li>Leer<li>Filtrar<li>Buscar<li>Medir<li>Citar</ol><div id="res"></div></section>
+<section id="rem"><h2>La memoria común <span id="cuantos"></span></h2><canvas id="cv" role="img" aria-label="Remolino de puntos: cada punto es un fragmento guardado en la memoria"></canvas><p id="ver"></p></section>
+<section id="fee"><h2>Últimas respuestas</h2><ol class="feed" id="feed"></ol></section>
+<section id="rec"><h2>De la falla al informe</h2><ol class="ruta6" id="ruta6"></ol></section>
+<section id="age"><h2>Los 20 agentes <span>toca uno para ver qué lee</span></h2><div id="grupos"></div><div id="ficha"></div></section>
+<section id="arb"><h2>Dónde vive todo <span>archivos</span></h2><ul class="arb" id="arbol"></ul></section>
+<section id="nus"><h2>Resultados medidos</h2><div class="num" id="num"></div></section>
+<section id="dos"><h2>Qué tan firme es la evidencia de cada caso <span>fuentes registradas</span></h2><div id="barras"></div><p class="ley" id="ley"></p></section>
+<section id="lim"><h2>Lo que todavía no hace</h2><ul class="lim" id="limites"></ul></section>
+</main>
+<footer>Las cifras salen de contar los archivos del repositorio y ejecutar la búsqueda. La animación va más lenta que la búsqueda real para que se pueda seguir.</footer>
+<script>
+{
+const D={"fecha": "2026-12-24", "tipos": {"dossier": 687, "analisis": 869, "cifras": 179, "evidencia": 1631, "normas": 156, "conocimiento": 126, "memoria": 5, "feedback": 22, "agentes": 172, "docs": 56}, "total": 3903, "indice_s": 0.54, "agentes": [{"id": "lider", "nombre": "Líder", "grupo": "dirige", "que": "Recibe tu falla, la reparte y responde. Es el único que habla contigo.", "modelo": "completo", "bash": true, "ve": 3903, "estantes": ["evidencia", "normas", "cifras", "dossier", "analisis", "conocimiento", "memoria", "feedback", "agentes", "docs"]}, {"id": "data-auditor", "nombre": "Auditor de datos", "grupo": "datos", "que": "Revisa si las órdenes y registros sirven antes de calcular.", "modelo": "completo", "bash": true, "ve": 1687, "estantes": ["conocimiento", "analisis", "dossier", "memoria"]}, {"id": "dataset-scout", "nombre": "Buscador de datos", "grupo": "datos", "que": "Busca datos públicos de fallas y vida, con su licencia.", "modelo": "completo", "bash": true, "ve": 2444, "estantes": ["evidencia", "conocimiento", "dossier"]}, {"id": "case-historian", "nombre": "Historiador", "grupo": "datos", "que": "Pregunta si esta falla ya ocurrió y guarda los casos.", "modelo": "ligero", "bash": true, "ve": 1561, "estantes": ["dossier", "analisis", "memoria"]}, {"id": "literature-researcher", "nombre": "Investigador", "grupo": "investiga", "que": "Busca y lee artículos, tesis y libros. No cita lo que no abrió.", "modelo": "completo", "bash": true, "ve": 2779, "estantes": ["evidencia", "normas", "cifras", "conocimiento", "dossier"]}, {"id": "standards-researcher", "nombre": "Normas", "grupo": "investiga", "que": "Identifica normas y guías, con su edición verificada o no.", "modelo": "completo", "bash": true, "ve": 2600, "estantes": ["normas", "evidencia", "conocimiento", "dossier"]}, {"id": "paper-analyst", "nombre": "Lector de papers", "grupo": "investiga", "que": "Lee a fondo una fuente y extrae cifras con su texto literal.", "modelo": "completo", "bash": true, "ve": 2092, "estantes": ["evidencia", "cifras", "normas", "conocimiento"]}, {"id": "citation-ranker", "nombre": "Impacto de fuentes", "grupo": "investiga", "que": "Ordena fuentes por citas, solo con datos declarados.", "modelo": "ligero", "bash": true, "ve": 1913, "estantes": ["evidencia", "normas", "conocimiento"]}, {"id": "replicator", "nombre": "Replicador", "grupo": "investiga", "que": "Redibuja tablas y figuras publicadas con su referencia.", "modelo": "ligero", "bash": true, "ve": 1936, "estantes": ["cifras", "evidencia", "conocimiento"]}, {"id": "rca-investigator", "nombre": "Causa raíz", "grupo": "analiza", "que": "Arma árbol de fallas, Ishikawa y 5 porqués con evidencia.", "modelo": "completo", "bash": false, "ve": 3318, "estantes": ["dossier", "analisis", "evidencia", "conocimiento", "memoria"]}, {"id": "life-analyst", "nombre": "Vida y Weibull", "grupo": "analiza", "que": "Calcula vida, censura y tendencia con el kit.", "modelo": "completo", "bash": true, "ve": 1866, "estantes": ["conocimiento", "analisis", "dossier", "memoria", "cifras"]}, {"id": "fmeca-rcm", "nombre": "FMECA y RCM", "grupo": "analiza", "que": "Lista modos de falla, riesgo y tareas de mantenimiento.", "modelo": "completo", "bash": true, "ve": 1843, "estantes": ["analisis", "dossier", "conocimiento", "normas", "memoria"]}, {"id": "predictive-analyst", "nombre": "Predictivo", "grupo": "analiza", "que": "Evalúa modelos, vida remanente y visión por computadora.", "modelo": "completo", "bash": true, "ve": 3318, "estantes": ["conocimiento", "analisis", "dossier", "evidencia", "memoria"]}, {"id": "economics-kpi", "nombre": "Costos y KPI", "grupo": "analiza", "que": "Costo de ciclo de vida, repuestos e indicadores.", "modelo": "completo", "bash": true, "ve": 1179, "estantes": ["analisis", "cifras", "conocimiento", "memoria"]}, {"id": "integrator", "nombre": "Integrador", "grupo": "entrega", "que": "Une todo en el dossier y pasa las compuertas.", "modelo": "completo", "bash": true, "ve": 3704, "estantes": ["dossier", "analisis", "evidencia", "cifras", "normas", "conocimiento", "docs"]}, {"id": "report-writer", "nombre": "Redactor", "grupo": "entrega", "que": "Escribe el informe con la decisión primero.", "modelo": "completo", "bash": true, "ve": 1888, "estantes": ["dossier", "analisis", "cifras", "conocimiento", "feedback", "memoria"]}, {"id": "ux-designer", "nombre": "Diseño", "grupo": "entrega", "que": "Cuida que el informe se lea bien, también en el celular.", "modelo": "completo", "bash": true, "ve": 209, "estantes": ["conocimiento", "feedback", "docs", "memoria"]}, {"id": "evidence-verifier", "nombre": "Verificador", "grupo": "controla", "que": "Intenta refutar cada afirmación antes de entregar.", "modelo": "completo", "bash": false, "ve": 3522, "estantes": ["evidencia", "normas", "cifras", "dossier", "analisis"]}, {"id": "feedback-learner", "nombre": "Aprendiz", "grupo": "controla", "que": "Convierte tus correcciones en reglas candidatas.", "modelo": "completo", "bash": false, "ve": 153, "estantes": ["feedback", "memoria", "conocimiento"]}, {"id": "memory-curator", "nombre": "Curador", "grupo": "controla", "que": "Guarda lecciones en cuarentena hasta que las apruebes.", "modelo": "ligero", "bash": false, "ve": 153, "estantes": ["memoria", "feedback", "conocimiento"]}], "consultas": [{"a": "rca-investigator", "q": "drenaje tapado y fuga hacia el rodamiento", "ok": true, "ms": 10.7, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/observar.json", "tipo": "analisis", "loc": "observar.json.items[8]", "pista": false, "cob": 1.0}, {"a": "fmeca-rcm", "q": "fatiga de contacto por rodadura", "ok": true, "ms": 0.4, "ruta": "historial/dossiers/bomba_centrifuga/analisis/arbol.json", "tipo": "analisis", "loc": "N3", "pista": false, "cob": 1.0}, {"a": "evidence-verifier", "q": "costo del rodamiento 6310", "ok": false, "ms": 1.3, "ruta": null, "tipo": null, "loc": null, "pista": false, "cob": null}, {"a": "literature-researcher", "q": "empaquetadura demasiado apretada quema la camisa", "ok": true, "ms": 2.2, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json", "tipo": "evidencia", "loc": "E-2502", "pista": true, "cob": 0.6}, {"a": "case-historian", "q": "contaminación del aceite por agua", "ok": true, "ms": 0.6, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/predictivo.json", "tipo": "analisis", "loc": "P29", "pista": false, "cob": 1.0}, {"a": "lider", "q": "beta de Weibull de la bomba P-4501", "ok": false, "ms": 0.8, "ruta": null, "tipo": null, "loc": null, "pista": false, "cob": null}, {"a": "predictive-analyst", "q": "kurtosis como indicador de defecto incipiente", "ok": true, "ms": 0.8, "ruta": "historial/dossiers/bomba_centrifuga/analisis/acr.json", "tipo": "analisis", "loc": "acr.json.ensayos[1]", "pista": false, "cob": 1.0}, {"a": "feedback-learner", "q": "regla de no inventar valores ni referencias", "ok": true, "ms": 0.3, "ruta": "historial/feedback/feedback.jsonl", "tipo": "feedback", "loc": "línea 2", "pista": false, "cob": 1.0}, {"a": "economics-kpi", "q": "costo por hora de operación", "ok": true, "ms": 0.4, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/lcc.json", "tipo": "analisis", "loc": "K6", "pista": false, "cob": 1.0}, {"a": "lider", "q": "cotización del dólar hoy", "ok": false, "ms": 0.0, "ruta": null, "tipo": null, "loc": null, "pista": false, "cob": null}, {"a": "life-analyst", "q": "unidades reparables con distinto fin de observación", "ok": true, "ms": 1.1, "ruta": "knowledge/memoria/cuarentena/L-0001.md", "tipo": "memoria", "loc": "línea 1", "pista": true, "cob": 1.0}, {"a": "standards-researcher", "q": "norma de vida nominal de rodamientos ISO 281", "ok": true, "ms": 1.6, "ruta": "historial/dossiers/bomba_centrifuga/evidencia.json", "tipo": "evidencia", "loc": "E-1519", "pista": true, "cob": 0.83}, {"a": "dataset-scout", "q": "banco de rodamientos hasta la falla XJTU-SY", "ok": true, "ms": 7.6, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json", "tipo": "evidencia", "loc": "E-2350", "pista": false, "cob": 1.0}, {"a": "report-writer", "q": "umbral de alarma P-4501", "ok": false, "ms": 0.1, "ruta": null, "tipo": null, "loc": null, "pista": false, "cob": null}, {"a": "replicator", "q": "muestras por estado del rodamiento CWRU", "ok": true, "ms": 4.7, "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json", "tipo": "evidencia", "loc": "E-2354", "pista": false, "cob": 0.75}, {"a": "ux-designer", "q": "botón de modo día y noche", "ok": true, "ms": 0.1, "ruta": "historial/feedback/feedback.jsonl", "tipo": "feedback", "loc": "línea 12", "pista": false, "cob": 0.75}], "dossiers": [{"n": "Bomba centrífuga", "texto": 158, "resumen": 13, "pista": 169, "nov": 11, "dato": 0, "total": 351}, {"n": "Prensaestopa y rodamientos", "texto": 201, "resumen": 24, "pista": 276, "nov": 15, "dato": 0, "total": 516}, {"n": "Chumacera de polea", "texto": 147, "resumen": 11, "pista": 89, "nov": 10, "dato": 0, "total": 257}, {"n": "Sello de filtro prensa", "texto": 0, "resumen": 0, "pista": 18, "nov": 0, "dato": 3, "total": 21}], "eval": {"preguntas_positivas": 18, "hit_en_1": 14, "hit_en_3": 18, "hit_en_3_solo_fuente_directa": 13, "hit1_pct": 77.8, "hit3_pct": 100.0, "preguntas_negativas": 6, "rechazo_correcto": 6}, "pruebas": 165, "feedback": 22, "commits": 59, "arbol": [["CLAUDE.md", 1, "reglas que no se negocian"], [".claude/agents/", 20, "fichas"], ["knowledge/", 20, "protocolos y métodos"], ["historial/dossiers/", 66, "casos investigados"], ["tools/reliability/", 35, "kit de cálculo y pruebas"], ["docs/", 18, "mapas y presentaciones"]]};
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=n=>n.toLocaleString('es-PE',{useGrouping:'always'}).replace(/,/g,' ');
+const A=Object.fromEntries(D.agentes.map(a=>[a.id,a])),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TI={evidencia:['Evidencia','azul'],analisis:['Análisis','coral'],dossier:['Dossiers','coral'],cifras:['Cifras','azul'],agentes:['Fichas de agentes','verde'],normas:['Normas','azul'],conocimiento:['Métodos','ambar'],docs:['Guías','verde'],feedback:['Tus correcciones','ambar'],memoria:['Lecciones','ambar']};
+const orden=Object.keys(TI).sort((a,b)=>D.tipos[b]-D.tipos[a]);
+$('fecha').textContent=D.fecha.split('-').reverse().join('/');
+$('cuantos').textContent=`${N(D.total)} fragmentos, un punto por cada uno`;
+
+/* contenido fijo */
+const GR={dirige:'Dirige',datos:'Revisan datos e historia',investiga:'Investigan',analiza:'Analizan',entrega:'Arman la entrega',controla:'Controlan y aprenden'};
+$('grupos').innerHTML=Object.entries(GR).map(([g,t])=>`<div class="grupo"><p>${t}</p><div class="bots">${D.agentes.filter(a=>a.grupo==g).map(a=>`<button id="b-${a.id}" data-a="${a.id}" aria-pressed="false">${E(a.nombre)}</button>`).join('')}</div></div>`).join('');
+const R6=[['Llega la falla','Tú la describes; el líder la clasifica y pregunta lo que falte.',['lider']],['¿Ya pasó antes?','Se revisa el historial y la calidad de los datos.',['case-historian','data-auditor','dataset-scout']],['Investigan en paralelo','Un investigador por frente: papers, normas, libros.',['literature-researcher','standards-researcher','paper-analyst','citation-ranker','replicator']],['Analizan','Causa raíz, vida, FMECA, predictivo y costos.',['rca-investigator','life-analyst','fmeca-rcm','predictive-analyst','economics-kpi']],['Arman el dossier','Lo que no tiene fuente queda declarado vacío.',['integrator','report-writer','ux-designer']],['Refutan y aprenden','El verificador intenta tumbarlo; tú corriges y decides.',['evidence-verifier','feedback-learner','memory-curator']]];
+$('ruta6').innerHTML=R6.map(r=>`<li><b>${r[0]}</b><em>${r[1]}</em></li>`).join('');
+$('arbol').innerHTML=D.arbol.map(a=>`<li><span>${E(a[0])}<small>${E(a[2])}</small></span><b>${a[1]}</b></li>`).join('');
+const v=D.eval;
+$('num').innerHTML=[[`${v.rechazo_correcto} de ${v.preguntas_negativas}`,'preguntas sin respuesta que rechazó en vez de inventar'],[`${v.hit_en_3} de ${v.preguntas_positivas}`,`preguntas con la fuente, o un registro que la cita, entre los 3 primeros (${v.hit_en_3_solo_fuente_directa} con la fuente misma)`],[D.pruebas,'pruebas automáticas del kit, todas aprobadas'],[D.feedback,'correcciones e instrucciones tuyas guardadas']].map(x=>`<p><b style="color:var(--ink)">${x[0]}</b>${x[1]}</p>`).join('');
+const NV=[['texto','Texto leído','azul'],['resumen','Resumen leído','verde'],['dato','Dato tuyo','ink'],['pista','Solo pista','ambar'],['nov','Sin verificar','coral']];
+$('barras').innerHTML=D.dossiers.map(d=>`<div class="fila"><p><b>${E(d.n)}</b><span>${d.texto+d.resumen} leídas de ${d.total}</span></p><div class="bar">${NV.map(n=>`<i style="width:${100*d[n[0]]/d.total}%;background:var(--${n[2]})"></i>`).join('')}</div></div>`).join('');
+$('ley').innerHTML=NV.map(n=>`<span><i style="background:var(--${n[2]})"></i>${n[1]}</span>`).join('');
+const sum=k=>D.dossiers.reduce((s,d)=>s+d[k],0),tot=sum('total');
+$('limites').innerHTML=[`${N(sum('pista')+sum('nov'))} de las ${N(tot)} fuentes son pistas o están sin verificar: no respaldan cifras.`,'Las hipótesis de causa siguen en "posible" hasta tener un caso real tuyo.','Busca por palabras y sinónimos: si preguntas con términos muy distintos, puede no encontrarlo.','La prueba de búsqueda es chica (24 preguntas) y el motor se ajustó mirando sus fallas.','Cuatro agentes no buscan solos: el líder les pasa los fragmentos.'].map(t=>`<li>${t}</li>`).join('');
+
+/* remolino */
+const cv=$('cv'),cx=cv.getContext('2d');let W,H,pts=[],bandas={},col={},foco=null,brillo=null,destello=0,giro=0;
+{let y=0;const s=orden.map(t=>Math.pow(D.tipos[t],.42)+3),S=s.reduce((a,b)=>a+b);orden.forEach((t,i)=>{const h=s[i]/S;bandas[t]=[y,y+h];const n=D.tipos[t];for(let k=0;k<n;k++){const u=(k+.5)/n,f=y+h*u;pts.push({t,f,a:f*46+(k%3)*2.094+Math.random()*.35,r:.93+Math.random()*.14,z:Math.random()<.15?2.8:1.8})}y+=h})}
+const colores=()=>{const s=getComputedStyle(document.documentElement);for(const c of['azul','coral','ambar','verde','ink','mut','pan','lin','sobre'])col[c]=s.getPropertyValue('--'+c).trim()};
+const talla=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);dibuja()};
+const pos=(f,a,r=1)=>{const R=Math.min(W*.44,370)*Math.pow(1-f,1.25)+7,x=W/2+Math.sin(f*5)*W*.018+Math.cos(a)*R*r;return[x,58+f*(H-128)+Math.sin(a)*R*.2*r]};
+function dibuja(){if(!W)return;cx.clearRect(0,0,W,H);const ve=foco&&A[foco].estantes;
+for(const p of pts){const a=p.a+giro*(.5+p.f*1.7),[x,y]=pos(p.f,a,p.r),si=!ve||ve.includes(p.t),b=si&&brillo==p.t;cx.globalAlpha=(si?(.42+.5*(Math.sin(a)+1)/2):.07);const z=p.z*(b?1+destello*.9:1);if(b)cx.globalAlpha=Math.min(1,cx.globalAlpha+destello*.5);cx.fillStyle=col[TI[p.t][1]];cx.fillRect(x,y,z,z)}
+cx.globalAlpha=1;cx.textBaseline='middle';cx.font='13px "JetBrains Mono",monospace';
+orden.forEach((t,i)=>{const m=(bandas[t][0]+bandas[t][1])/2,si=!ve||ve.includes(t),txt=`${TI[t][0]} ${N(D.tipos[t])}`,w=cx.measureText(txt).width+12,iz=i%2,y=58+m*(H-128),x=iz?6:W-w-6;const c=col[TI[t][1]];cx.globalAlpha=si?1:.35;
+const R=pos(m,iz?Math.PI:0)[0],bx=iz?x+w:x;if(iz?R>bx+6:R<bx-6){cx.strokeStyle=c;cx.globalAlpha*=.5;cx.beginPath();cx.moveTo(bx,y);cx.lineTo(R,y);cx.stroke();cx.globalAlpha=si?1:.35}
+const b=si&&brillo==t&&destello>.05;cx.fillStyle=b?c:col.pan;cx.fillRect(x,y-11,w,22);cx.strokeStyle=c;cx.strokeRect(x+.5,y-10.5,w-1,21);cx.fillStyle=b?col.sobre:c;cx.fillText(txt,x+6,y+1)});
+cx.globalAlpha=1;cx.font='700 15px "JetBrains Mono",monospace';const n=(A[foco]||A.lider).nombre,w=cx.measureText(n).width+26;cx.fillStyle=col.verde;cx.fillRect(W/2-w/2,H-46,w,32);cx.fillStyle=col.sobre;cx.fillText(n,W/2-w/2+13,H-29)}
+const obs=new ResizeObserver(talla);
+
+/* agentes y foco */
+let elegido=null;
+const ver=id=>{foco=id;const a=A[id];$('ver').innerHTML=a?`<b>${E(a.nombre)}</b> lee ${N(a.ve)} de ${N(D.total)} fragmentos. Lo apagado queda fuera de su perfil.`:'';dibuja()};
+const ficha=id=>{const a=A[id];$('ficha').innerHTML=`<b>${E(a.nombre)}</b><p>${E(a.que)}</p><p class="ruta">Lee: ${a.estantes.map(t=>TI[t][0].toLowerCase()).join(', ')}. ${a.bash?'Busca en la memoria por su cuenta.':'El líder le pasa los fragmentos.'} Modelo ${a.modelo}.</p><button id="irver">Ver sus ${N(a.ve)} fragmentos en el remolino</button>`};
+$('grupos').onclick=e=>{const id=e.target.dataset?.a;if(!id)return;elegido=elegido==id?null:id;document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==elegido));ficha(id);ver(elegido||D.consultas[qi].a)};
+const activo=id=>{document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('act',b.dataset.a==id));const k=R6.findIndex(r=>r[2].includes(id));[...$('ruta6').children].forEach((l,i)=>l.classList.toggle('on',i==k));if(!elegido){ver(id);ficha(id)}};
+
+$('ficha').onclick=e=>{if(e.target.id=='irver')$('rem').scrollIntoView({behavior:quieto?'auto':'smooth'})};
+/* consulta */
+let qi=0,fase=0,cuenta=0,pausa=quieto;
+const marca=c=>c.ok?(c.pista?'<span class="sello pi">Pista</span>':'<span class="sello">Citado</span>'):'<span class="sello no">No encontrado</span>';
+const corta=r=>r.replace('historial/dossiers/','').replace('knowledge/','').replace('historial/','');
+const tarjeta=c=>`<li>${marca(c)}<p>${E(c.q)}</p>${c.ok?`<p class="ruta">${E(corta(c.ruta))}</p>`:'<p class="ruta">nada guardado, nada supuesto</p>'}</li>`;
+const pinta=c=>{const n=Math.min(c.q.length,cuenta);$('caja').innerHTML=E(c.q.slice(0,n))+(fase==0?'<i></i>':'');[...$('pasos').children].forEach((l,i)=>l.classList.toggle('on',i<fase))};
+const fin=c=>{$('res').innerHTML=`${marca(c)} en ${String(c.ms).replace('.',',')} ms<p class="ruta">${c.ok?`${E(corta(c.ruta))}<br>${E(c.loc)}${c.pista?'. Orienta, pero no respalda cifras.':''}`:'Ningún fragmento contiene lo que se pide. Queda SIN DATOS PARA ARMARLO.'}</p>`;if(c.tipo){brillo=c.tipo;destello=1}};
+const empieza=()=>{const c=D.consultas[qi],a=A[c.a];fase=0;cuenta=0;brillo=null;$('res').innerHTML='';$('quien').innerHTML=a.bash?`Pregunta <b>${E(a.nombre)}</b>`:`El líder pregunta para <b>${E(a.nombre)}</b>`;activo(c.a);pinta(c)};
+const feed=()=>{const n=D.consultas.length;$('feed').innerHTML=[1,2,3,4,5,6].map(k=>tarjeta(D.consultas[(qi-k+n)%n])).join('')};
+let espera=0;
+const tic=()=>{if(pausa||document.hidden)return;const c=D.consultas[qi];if(espera-->0)return;
+if(cuenta<c.q.length){cuenta++;pinta(c);return}
+if(fase<5){fase++;pinta(c);espera=6;if(fase==5){fin(c);espera=62}return}
+qi=(qi+1)%D.consultas.length;feed();empieza()};
+$('pausa').onclick=()=>{pausa=!pausa;$('pausa').textContent=pausa?'Seguir':'Pausar'};
+const modo=m=>{document.documentElement.dataset.modo=m;$('modo').textContent=m=='dia'?'Noche':'Día';colores();dibuja()};
+$('modo').onclick=()=>{const m=document.documentElement.dataset.modo=='dia'?'noche':'dia';modo(m);try{localStorage.setItem('modo',m)}catch{}};
+let g='noche';try{g=localStorage.getItem('modo')||g}catch{}
+modo(g);obs.observe(cv);feed();empieza();
+if(quieto){$('pausa').textContent='Seguir';const c=D.consultas[0];cuenta=99;fase=5;pinta(c);fin(c)}
+setInterval(tic,55);
+let ant=0,visible=true;const io=new IntersectionObserver(e=>visible=e[0].isIntersecting);io.observe(cv);
+const anima=t=>{requestAnimationFrame(anima);if(pausa||!visible||t-ant<32)return;const d=Math.min(t-ant,60);ant=t;giro+=d*.00055;destello*=.985;dibuja()};requestAnimationFrame(anima);
+document.fonts?.ready.then(dibuja);
+}
+</script></body></html>

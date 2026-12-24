@@ -130,3 +130,7 @@ Con solo nombrar un componente y su modo de falla (`/modo-de-falla`), el líder 
 - `docs/agentes/mapa_agentes.html`: organigrama interactivo del equipo para el caso de la chumacera, con doble clic en cada agente y reproducción del flujo.
 - `docs/agentes/guia_comandos.md`: comandos (/modo-de-falla, /confiabilidad), agentes invocables, flujo de trabajo y dónde se guarda cada resultado.
 - `docs/entregables/presentacion_chumacera_polea.pptx`: presentación del proyecto.
+
+## Tablero vivo
+`tablero_vivo.html` muestra en movimiento cómo consultan la memoria los 20 agentes. Para actualizar sus cifras, desde la raíz:
+`PYTHONPATH=tools/reliability python docs/agentes/tablero/datos.py <pruebas aprobadas>` y luego `python docs/agentes/tablero/armar.py`.

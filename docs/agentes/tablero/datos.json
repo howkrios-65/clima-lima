@@ -1,0 +1,591 @@
+{
+ "fecha": "2026-12-24",
+ "tipos": {
+  "dossier": 687,
+  "analisis": 869,
+  "cifras": 179,
+  "evidencia": 1631,
+  "normas": 156,
+  "conocimiento": 126,
+  "memoria": 5,
+  "feedback": 22,
+  "agentes": 172,
+  "docs": 56
+ },
+ "total": 3903,
+ "indice_s": 0.54,
+ "agentes": [
+  {
+   "id": "lider",
+   "nombre": "Líder",
+   "grupo": "dirige",
+   "que": "Recibe tu falla, la reparte y responde. Es el único que habla contigo.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 3903,
+   "estantes": [
+    "evidencia",
+    "normas",
+    "cifras",
+    "dossier",
+    "analisis",
+    "conocimiento",
+    "memoria",
+    "feedback",
+    "agentes",
+    "docs"
+   ]
+  },
+  {
+   "id": "data-auditor",
+   "nombre": "Auditor de datos",
+   "grupo": "datos",
+   "que": "Revisa si las órdenes y registros sirven antes de calcular.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 1687,
+   "estantes": [
+    "conocimiento",
+    "analisis",
+    "dossier",
+    "memoria"
+   ]
+  },
+  {
+   "id": "dataset-scout",
+   "nombre": "Buscador de datos",
+   "grupo": "datos",
+   "que": "Busca datos públicos de fallas y vida, con su licencia.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 2444,
+   "estantes": [
+    "evidencia",
+    "conocimiento",
+    "dossier"
+   ]
+  },
+  {
+   "id": "case-historian",
+   "nombre": "Historiador",
+   "grupo": "datos",
+   "que": "Pregunta si esta falla ya ocurrió y guarda los casos.",
+   "modelo": "ligero",
+   "bash": true,
+   "ve": 1561,
+   "estantes": [
+    "dossier",
+    "analisis",
+    "memoria"
+   ]
+  },
+  {
+   "id": "literature-researcher",
+   "nombre": "Investigador",
+   "grupo": "investiga",
+   "que": "Busca y lee artículos, tesis y libros. No cita lo que no abrió.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 2779,
+   "estantes": [
+    "evidencia",
+    "normas",
+    "cifras",
+    "conocimiento",
+    "dossier"
+   ]
+  },
+  {
+   "id": "standards-researcher",
+   "nombre": "Normas",
+   "grupo": "investiga",
+   "que": "Identifica normas y guías, con su edición verificada o no.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 2600,
+   "estantes": [
+    "normas",
+    "evidencia",
+    "conocimiento",
+    "dossier"
+   ]
+  },
+  {
+   "id": "paper-analyst",
+   "nombre": "Lector de papers",
+   "grupo": "investiga",
+   "que": "Lee a fondo una fuente y extrae cifras con su texto literal.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 2092,
+   "estantes": [
+    "evidencia",
+    "cifras",
+    "normas",
+    "conocimiento"
+   ]
+  },
+  {
+   "id": "citation-ranker",
+   "nombre": "Impacto de fuentes",
+   "grupo": "investiga",
+   "que": "Ordena fuentes por citas, solo con datos declarados.",
+   "modelo": "ligero",
+   "bash": true,
+   "ve": 1913,
+   "estantes": [
+    "evidencia",
+    "normas",
+    "conocimiento"
+   ]
+  },
+  {
+   "id": "replicator",
+   "nombre": "Replicador",
+   "grupo": "investiga",
+   "que": "Redibuja tablas y figuras publicadas con su referencia.",
+   "modelo": "ligero",
+   "bash": true,
+   "ve": 1936,
+   "estantes": [
+    "cifras",
+    "evidencia",
+    "conocimiento"
+   ]
+  },
+  {
+   "id": "rca-investigator",
+   "nombre": "Causa raíz",
+   "grupo": "analiza",
+   "que": "Arma árbol de fallas, Ishikawa y 5 porqués con evidencia.",
+   "modelo": "completo",
+   "bash": false,
+   "ve": 3318,
+   "estantes": [
+    "dossier",
+    "analisis",
+    "evidencia",
+    "conocimiento",
+    "memoria"
+   ]
+  },
+  {
+   "id": "life-analyst",
+   "nombre": "Vida y Weibull",
+   "grupo": "analiza",
+   "que": "Calcula vida, censura y tendencia con el kit.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 1866,
+   "estantes": [
+    "conocimiento",
+    "analisis",
+    "dossier",
+    "memoria",
+    "cifras"
+   ]
+  },
+  {
+   "id": "fmeca-rcm",
+   "nombre": "FMECA y RCM",
+   "grupo": "analiza",
+   "que": "Lista modos de falla, riesgo y tareas de mantenimiento.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 1843,
+   "estantes": [
+    "analisis",
+    "dossier",
+    "conocimiento",
+    "normas",
+    "memoria"
+   ]
+  },
+  {
+   "id": "predictive-analyst",
+   "nombre": "Predictivo",
+   "grupo": "analiza",
+   "que": "Evalúa modelos, vida remanente y visión por computadora.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 3318,
+   "estantes": [
+    "conocimiento",
+    "analisis",
+    "dossier",
+    "evidencia",
+    "memoria"
+   ]
+  },
+  {
+   "id": "economics-kpi",
+   "nombre": "Costos y KPI",
+   "grupo": "analiza",
+   "que": "Costo de ciclo de vida, repuestos e indicadores.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 1179,
+   "estantes": [
+    "analisis",
+    "cifras",
+    "conocimiento",
+    "memoria"
+   ]
+  },
+  {
+   "id": "integrator",
+   "nombre": "Integrador",
+   "grupo": "entrega",
+   "que": "Une todo en el dossier y pasa las compuertas.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 3704,
+   "estantes": [
+    "dossier",
+    "analisis",
+    "evidencia",
+    "cifras",
+    "normas",
+    "conocimiento",
+    "docs"
+   ]
+  },
+  {
+   "id": "report-writer",
+   "nombre": "Redactor",
+   "grupo": "entrega",
+   "que": "Escribe el informe con la decisión primero.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 1888,
+   "estantes": [
+    "dossier",
+    "analisis",
+    "cifras",
+    "conocimiento",
+    "feedback",
+    "memoria"
+   ]
+  },
+  {
+   "id": "ux-designer",
+   "nombre": "Diseño",
+   "grupo": "entrega",
+   "que": "Cuida que el informe se lea bien, también en el celular.",
+   "modelo": "completo",
+   "bash": true,
+   "ve": 209,
+   "estantes": [
+    "conocimiento",
+    "feedback",
+    "docs",
+    "memoria"
+   ]
+  },
+  {
+   "id": "evidence-verifier",
+   "nombre": "Verificador",
+   "grupo": "controla",
+   "que": "Intenta refutar cada afirmación antes de entregar.",
+   "modelo": "completo",
+   "bash": false,
+   "ve": 3522,
+   "estantes": [
+    "evidencia",
+    "normas",
+    "cifras",
+    "dossier",
+    "analisis"
+   ]
+  },
+  {
+   "id": "feedback-learner",
+   "nombre": "Aprendiz",
+   "grupo": "controla",
+   "que": "Convierte tus correcciones en reglas candidatas.",
+   "modelo": "completo",
+   "bash": false,
+   "ve": 153,
+   "estantes": [
+    "feedback",
+    "memoria",
+    "conocimiento"
+   ]
+  },
+  {
+   "id": "memory-curator",
+   "nombre": "Curador",
+   "grupo": "controla",
+   "que": "Guarda lecciones en cuarentena hasta que las apruebes.",
+   "modelo": "ligero",
+   "bash": false,
+   "ve": 153,
+   "estantes": [
+    "memoria",
+    "feedback",
+    "conocimiento"
+   ]
+  }
+ ],
+ "consultas": [
+  {
+   "a": "rca-investigator",
+   "q": "drenaje tapado y fuga hacia el rodamiento",
+   "ok": true,
+   "ms": 10.7,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/observar.json",
+   "tipo": "analisis",
+   "loc": "observar.json.items[8]",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "fmeca-rcm",
+   "q": "fatiga de contacto por rodadura",
+   "ok": true,
+   "ms": 0.4,
+   "ruta": "historial/dossiers/bomba_centrifuga/analisis/arbol.json",
+   "tipo": "analisis",
+   "loc": "N3",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "evidence-verifier",
+   "q": "costo del rodamiento 6310",
+   "ok": false,
+   "ms": 1.3,
+   "ruta": null,
+   "tipo": null,
+   "loc": null,
+   "pista": false,
+   "cob": null
+  },
+  {
+   "a": "literature-researcher",
+   "q": "empaquetadura demasiado apretada quema la camisa",
+   "ok": true,
+   "ms": 2.2,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json",
+   "tipo": "evidencia",
+   "loc": "E-2502",
+   "pista": true,
+   "cob": 0.6
+  },
+  {
+   "a": "case-historian",
+   "q": "contaminación del aceite por agua",
+   "ok": true,
+   "ms": 0.6,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/predictivo.json",
+   "tipo": "analisis",
+   "loc": "P29",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "lider",
+   "q": "beta de Weibull de la bomba P-4501",
+   "ok": false,
+   "ms": 0.8,
+   "ruta": null,
+   "tipo": null,
+   "loc": null,
+   "pista": false,
+   "cob": null
+  },
+  {
+   "a": "predictive-analyst",
+   "q": "kurtosis como indicador de defecto incipiente",
+   "ok": true,
+   "ms": 0.8,
+   "ruta": "historial/dossiers/bomba_centrifuga/analisis/acr.json",
+   "tipo": "analisis",
+   "loc": "acr.json.ensayos[1]",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "feedback-learner",
+   "q": "regla de no inventar valores ni referencias",
+   "ok": true,
+   "ms": 0.3,
+   "ruta": "historial/feedback/feedback.jsonl",
+   "tipo": "feedback",
+   "loc": "línea 2",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "economics-kpi",
+   "q": "costo por hora de operación",
+   "ok": true,
+   "ms": 0.4,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/analisis/lcc.json",
+   "tipo": "analisis",
+   "loc": "K6",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "lider",
+   "q": "cotización del dólar hoy",
+   "ok": false,
+   "ms": 0.0,
+   "ruta": null,
+   "tipo": null,
+   "loc": null,
+   "pista": false,
+   "cob": null
+  },
+  {
+   "a": "life-analyst",
+   "q": "unidades reparables con distinto fin de observación",
+   "ok": true,
+   "ms": 1.1,
+   "ruta": "knowledge/memoria/cuarentena/L-0001.md",
+   "tipo": "memoria",
+   "loc": "línea 1",
+   "pista": true,
+   "cob": 1.0
+  },
+  {
+   "a": "standards-researcher",
+   "q": "norma de vida nominal de rodamientos ISO 281",
+   "ok": true,
+   "ms": 1.6,
+   "ruta": "historial/dossiers/bomba_centrifuga/evidencia.json",
+   "tipo": "evidencia",
+   "loc": "E-1519",
+   "pista": true,
+   "cob": 0.83
+  },
+  {
+   "a": "dataset-scout",
+   "q": "banco de rodamientos hasta la falla XJTU-SY",
+   "ok": true,
+   "ms": 7.6,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json",
+   "tipo": "evidencia",
+   "loc": "E-2350",
+   "pista": false,
+   "cob": 1.0
+  },
+  {
+   "a": "report-writer",
+   "q": "umbral de alarma P-4501",
+   "ok": false,
+   "ms": 0.1,
+   "ruta": null,
+   "tipo": null,
+   "loc": null,
+   "pista": false,
+   "cob": null
+  },
+  {
+   "a": "replicator",
+   "q": "muestras por estado del rodamiento CWRU",
+   "ok": true,
+   "ms": 4.7,
+   "ruta": "historial/dossiers/bomba_prensaestopa_rodamientos/evidencia.json",
+   "tipo": "evidencia",
+   "loc": "E-2354",
+   "pista": false,
+   "cob": 0.75
+  },
+  {
+   "a": "ux-designer",
+   "q": "botón de modo día y noche",
+   "ok": true,
+   "ms": 0.1,
+   "ruta": "historial/feedback/feedback.jsonl",
+   "tipo": "feedback",
+   "loc": "línea 12",
+   "pista": false,
+   "cob": 0.75
+  }
+ ],
+ "dossiers": [
+  {
+   "n": "Bomba centrífuga",
+   "texto": 158,
+   "resumen": 13,
+   "pista": 169,
+   "nov": 11,
+   "dato": 0,
+   "total": 351
+  },
+  {
+   "n": "Prensaestopa y rodamientos",
+   "texto": 201,
+   "resumen": 24,
+   "pista": 276,
+   "nov": 15,
+   "dato": 0,
+   "total": 516
+  },
+  {
+   "n": "Chumacera de polea",
+   "texto": 147,
+   "resumen": 11,
+   "pista": 89,
+   "nov": 10,
+   "dato": 0,
+   "total": 257
+  },
+  {
+   "n": "Sello de filtro prensa",
+   "texto": 0,
+   "resumen": 0,
+   "pista": 18,
+   "nov": 0,
+   "dato": 3,
+   "total": 21
+  }
+ ],
+ "eval": {
+  "preguntas_positivas": 18,
+  "hit_en_1": 14,
+  "hit_en_3": 18,
+  "hit_en_3_solo_fuente_directa": 13,
+  "hit1_pct": 77.8,
+  "hit3_pct": 100.0,
+  "preguntas_negativas": 6,
+  "rechazo_correcto": 6
+ },
+ "pruebas": 165,
+ "feedback": 22,
+ "commits": 59,
+ "arbol": [
+  [
+   "CLAUDE.md",
+   1,
+   "reglas que no se negocian"
+  ],
+  [
+   ".claude/agents/",
+   20,
+   "fichas"
+  ],
+  [
+   "knowledge/",
+   20,
+   "protocolos y métodos"
+  ],
+  [
+   "historial/dossiers/",
+   66,
+   "casos investigados"
+  ],
+  [
+   "tools/reliability/",
+   35,
+   "kit de cálculo y pruebas"
+  ],
+  [
+   "docs/",
+   18,
+   "mapas y presentaciones"
+  ]
+ ]
+}
