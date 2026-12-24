@@ -1,0 +1,29 @@
+{
+  "descripcion": "Preguntas con respuesta conocida para medir la memoria consultable. Positivas: se escribieron leyendo la entrada y parafraseando (no copiando). Negativas: no hay nada en el repositorio y debe responder NO ENCONTRADO. Se mide con: python -m reliability_kit rag-evaluar",
+  "preguntas": [
+    {"consulta": "qué advierten sobre la kurtosis cuando el defecto ya creció", "esperado": {"id": "E-8003"}},
+    {"consulta": "ablación del modelo híbrido sin ensamble en los rodamientos 3 y 4 de XJTU-SY", "esperado": {"id": "E-9442"}},
+    {"consulta": "advertencia de que el banco CWRU no se hizo para aprendizaje automático", "esperado": {"id": "E-9461"}},
+    {"consulta": "clasificación de causas de daño en rodamientos: carga excesiva, ajustes apretados, corrosión", "esperado": {"id": "E-6002"}},
+    {"consulta": "con el drenaje tapado el líquido se junta en el soporte y corroe los rodamientos", "esperado": {"ruta": "analisis/acr.json"}},
+    {"consulta": "una empaquetadura demasiado apretada se calienta y quema la camisa", "esperado": {"ruta": ["analisis/acr.json", "analisis/observar.json"]}},
+    {"consulta": "regla permanente de no inventar valores ni referencias", "esperado": {"ruta": "feedback.jsonl"}},
+    {"consulta": "no mezclar tiempos de unidades reparables con distinto fin de observación", "esperado": {"ruta": "L-0001.md"}},
+    {"consulta": "consumo de memoria de la CNN en el microcontrolador STM32", "esperado": {"id": "E-9521"}},
+    {"consulta": "qué porcentaje de fallas de maquinaria se atribuye a rodamientos de elementos rodantes", "esperado": {"id": "E-9102"}},
+    {"consulta": "cuántas muestras por estado del rodamiento tiene CWRU según la carga", "esperado": {"id": "E-9455"}},
+    {"consulta": "frecuencia de muestreo y velocidades de los bancos HUST y Paderborn", "esperado": {"id": "E-9451"}},
+    {"consulta": "es difícil separar fallas mecánicas de eléctricas con la corriente del estator", "esperado": {"id": "E-1304"}},
+    {"consulta": "rodamiento sano solo muestra frecuencias del eje en el espectro de vibración", "esperado": {"id": "E-9305"}},
+    {"consulta": "qué agente comprueba la evidencia antes de entregar el informe", "esperado": {"ruta": "reliability-evidence-verifier.md"}},
+    {"consulta": "los 10 bloques del encargo a un subagente", "esperado": {"ruta": ["knowledge/protocolo_agentes.md", "CLAUDE.md"]}},
+    {"consulta": "costo por hora de operación del conjunto prensaestopa y soporte", "esperado": {"ruta": "analisis/lcc.json"}},
+    {"consulta": "modos de falla de la empaquetadura con severidad y detección", "esperado": {"ruta": "analisis/fmeca.json"}},
+    {"consulta": "receta de ceviche con limón y cebolla", "esperado": null},
+    {"consulta": "resultado del partido de fútbol de ayer", "esperado": null},
+    {"consulta": "costo de un rodamiento 6310 en soles", "esperado": null},
+    {"consulta": "beta de Weibull de la bomba P-4501 de mi planta", "esperado": null},
+    {"consulta": "dosis de paracetamol para un niño", "esperado": null},
+    {"consulta": "cotización del dólar hoy", "esperado": null}
+  ]
+}

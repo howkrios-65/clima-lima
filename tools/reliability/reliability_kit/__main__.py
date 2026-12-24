@@ -1,4 +1,5 @@
-"""CLI: python -m reliability_kit {weibull,crow-amsaa,pareto} archivo.csv ...  (salida JSON/tabla)."""
+"""CLI: python -m reliability_kit {weibull,crow-amsaa,pareto} archivo.csv ...  (salida JSON/tabla).
+Memoria consultable: python -m reliability_kit buscar "<consulta>" --perfil <agente> | rag-evaluar | rag-info."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +20,10 @@ def _warn(msg: str) -> None:
 
 
 def main(argv=None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ("buscar", "rag-evaluar", "rag-info"):
+        from .rag import cli
+        return cli(args)
     ap = argparse.ArgumentParser(prog="reliability_kit", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     w = sub.add_parser("weibull", help="Weibull MLE con censura, IC de β y B10, comparación de modelos")

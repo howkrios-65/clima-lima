@@ -181,6 +181,8 @@ Monitoreo de *drift* de datos y de desempeño, reentrenamiento con criterios, re
 ### 8.6 Búsqueda semántica en históricos
 Para consultas tipo "¿hemos visto esta falla antes?": chunking que preserve contexto del ACR (equipo, fecha, causa), embeddings, recuperación + reordenamiento, y **respuestas siempre con cita al documento fuente**; si no hay recuperación suficiente, responder "no encontrado" en vez de inferir.
 
+**Implementado (sin conexión):** `reliability_kit.rag` indexa dossiers, conocimiento, memoria, feedback, casos y agentes con BM25 (recuperación léxica con sinónimos del dominio), un perfil por agente y rechazo "NO ENCONTRADO". Embeddings: no se agregan hasta que `rag-evaluar` muestre fallas que BM25 no pueda cerrar. Detalle en `knowledge/rag/LEEME.md`.
+
 ---
 
 ## 9. FASE 7 · ECONOMÍA, REPUESTOS Y KPIs

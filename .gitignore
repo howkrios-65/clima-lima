@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 entrega_offline/clima_lima_offline_trabajo_intermedio.zip
 entrega_offline/clima_lima_offline_principal.zip
+
+*.egg-info/

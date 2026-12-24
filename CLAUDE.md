@@ -1,6 +1,6 @@
 # Equipo de confiabilidad (HOWK RIOS - CONFIABILIDAD)
 
-Equipo de 20 agentes en `.claude/agents/` (el líder delega; los subagentes no crean otros). Comandos: `/confiabilidad` (análisis con datos) y `/modo-de-falla` (investigación de un modo de falla). Kit de cálculo: `tools/reliability` (`python -m pytest -q`, 152 pruebas).
+Equipo de 20 agentes en `.claude/agents/` (el líder delega; los subagentes no crean otros). Comandos: `/confiabilidad` (análisis con datos) y `/modo-de-falla` (investigación de un modo de falla). Kit de cálculo: `tools/reliability` (`python -m pytest -q`). Memoria consultable: `PYTHONPATH=tools/reliability python -m reliability_kit buscar "<consulta>" --perfil <agente>` (ver `knowledge/rag/LEEME.md`).
 
 ## Reglas que no se negocian (detalle en `knowledge/protocolo_comun.md`)
 1. Nada se inventa. Sin fuente leída, el dato queda **SIN DATOS PARA ARMARLO** y se dice qué lo cerraría.
