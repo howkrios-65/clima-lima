@@ -5,6 +5,7 @@ Uso, desde la raíz: PYTHONPATH=tools/reliability python docs/agentes/tablero/ar
 import json
 from pathlib import Path
 
+from documentos import conteo
 from reliability_kit import rag
 
 d = Path(__file__).resolve().parent
@@ -13,7 +14,7 @@ CASO = raiz / "historial/dossiers/bomba_prensaestopa_rodamientos"
 
 
 def fragmentos_web():
-    """Evidencia del caso, un fragmento por fuente: [id, texto, nivel, título, año, enlace]."""
+    """Evidencia del caso, un fragmento por extracto: [id, texto, nivel, título, año, enlace]."""
     out = []
     for e in json.loads((CASO / "evidencia.json").read_text(encoding="utf-8")):
         r = e.get("referencia") or {}
@@ -40,8 +41,8 @@ if __name__ == "__main__":
     (d.parent / "tablero_vivo.html").write_text(html, encoding="utf-8")
     print(len(html) // 1024, "KB")
     # Versión corta: solo los conteos del caso
-    leidas = sum(f[2].startswith("VERIFICADO") for f in fragmentos_web())
-    total = len(fragmentos_web())
+    c = conteo(json.loads((CASO / "evidencia.json").read_text(encoding="utf-8")))  # documentos, no extractos
+    leidas, total = c["leidos"], c["documentos"]
     corta = (d / "plantilla_corta.html").read_text(encoding="utf-8").replace(
         "/*CORTO*/", json.dumps({"total": total, "leidas": leidas, "pistas": total - leidas}))
     (d.parent / "tablero_corto.html").write_text(corta, encoding="utf-8")

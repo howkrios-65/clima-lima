@@ -137,3 +137,5 @@ Para actualizarlo, desde la raíz: `PYTHONPATH=tools/reliability python docs/age
 Si cambia `rag.py`, hay que cambiar también la función `buscar` de `plantilla.html`.
 
 `tablero_corto.html` es la versión corta para operadores y jefatura: seis escenas animadas. Sale del mismo `armar.py` con `plantilla_corta.html`.
+
+`grafo_conocimiento.html` es la red de notas enlazadas (agentes, casos, hipótesis, análisis y documentos), con recorrido guiado para proyectar. Se arma con `PYTHONPATH=tools/reliability python docs/agentes/tablero/grafo.py`; con `--boveda carpeta` escribe las mismas notas en Markdown para abrirlas en Obsidian. Los conteos son por documento (`tablero/documentos.py`), no por extracto. Usa d3-force 3.0.0 (licencia ISC, Mike Bostock), incluida en `tablero/lib/`.
